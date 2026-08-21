@@ -48,7 +48,10 @@ public class PlayerMovementController : MonoBehaviour
 
     public void HandleJump()
     {
-       
+        if (IsGrounded)
+        {
+            _rigidbody2D.linearVelocity = new Vector2(_rigidbody2D.linearVelocity.x, jumpForce);
+        }
     }
 
     public void HandleDash()
@@ -76,7 +79,14 @@ public class PlayerMovementController : MonoBehaviour
         if (IsGrounded)
         {
             _rigidbody2D.gravityScale = groundedGravityScale;
-            _rigidbody2D.linearVelocity = new Vector2(_rigidbody2D.linearVelocity.x, 0f);
+
+            if (_rigidbody2D.linearVelocity.y < 0f)
+            {
+                _rigidbody2D.linearVelocity = new Vector2(
+                    _rigidbody2D.linearVelocity.x,
+                    0f
+                );
+            }
         }
         else
         {

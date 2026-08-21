@@ -168,10 +168,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
   movementSpeed: 5
-  jumpForce: 10
+  jumpForce: 15
   dashForce: 15
   groundedGravityScale: 0
-  airGravityScale: 1
+  airGravityScale: 5
   groundCheck1: {fileID: 3982043296070093144}
   groundCheck2: {fileID: 6226249562325575099}
   groundCheck3: {fileID: 7602080372613887511}
