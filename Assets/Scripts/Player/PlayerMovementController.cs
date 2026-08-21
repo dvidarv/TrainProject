@@ -1,9 +1,35 @@
 using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(BoxCollider2D))]
 public class PlayerMovementController : MonoBehaviour
 {
+    private Rigidbody2D _rigidbody2D;
+
+    [Header("Movement Settings")]
+    [SerializeField] private float movementSpeed = 5f;
+
+    [Header("Jump Settings")]
+    [SerializeField] private float jumpForce = 10f;
+
+    [Header("Dash Settings")]
+    [SerializeField] private float dashForce = 15f;
+
+    [Header("Gravity Settings")]
+    [SerializeField] private float groundedGravityScale = 0f;
+    [SerializeField] private float airGravityScale = 1f;
+
+    [Header("Ground Check Settings")]
+    [SerializeField] private Transform groundCheck1;
+    [SerializeField] private Transform groundCheck2;
+    [SerializeField] private Transform groundCheck3;
+    [SerializeField] private float groundCheckRadius = 0.2f;
+    [SerializeField] private LayerMask groundLayer;
+    private bool IsGrounded;
+
     private void Awake()
     {
-
+        _rigidbody2D = GetComponent<Rigidbody2D>();
     }
 
     private void Update()
@@ -13,11 +39,11 @@ public class PlayerMovementController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        
+        CheckGround();
     }
     public void HandleMovement(float input)
     {
-        
+        _rigidbody2D.linearVelocity = new Vector2(input * movementSpeed, _rigidbody2D.linearVelocity.y);
     }
 
     public void HandleJump()
@@ -28,5 +54,56 @@ public class PlayerMovementController : MonoBehaviour
     public void HandleDash()
     {
         
+    }
+    private void CheckGround()
+    {
+        IsGrounded = Physics2D.OverlapCircle(
+            groundCheck1.position,
+            groundCheckRadius,
+            groundLayer
+        ) || Physics2D.OverlapCircle(
+            groundCheck2.position,
+            groundCheckRadius,
+            groundLayer
+        ) || Physics2D.OverlapCircle(
+            groundCheck3.position,
+            groundCheckRadius,
+            groundLayer
+        );
+
+        Debug.Log("IsGrounded: " + IsGrounded);
+
+        if (IsGrounded)
+        {
+            _rigidbody2D.gravityScale = groundedGravityScale;
+            _rigidbody2D.linearVelocity = new Vector2(_rigidbody2D.linearVelocity.x, 0f);
+        }
+        else
+        {
+            _rigidbody2D.gravityScale = airGravityScale;
+        }
+    }
+
+    // =========================================================
+    // DEBUG
+    // =========================================================
+
+    private void OnDrawGizmosSelected()
+    {
+        if (groundCheck1 == null || groundCheck2 == null || groundCheck3 == null)
+            return;
+
+        Gizmos.DrawWireSphere(
+            groundCheck1.position,
+            groundCheckRadius
+        );
+        Gizmos.DrawWireSphere(
+            groundCheck2.position,
+            groundCheckRadius
+        );
+        Gizmos.DrawWireSphere(
+            groundCheck3.position,
+            groundCheckRadius
+        );
     }
 }
