@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(BoxCollider2D))]
@@ -8,6 +9,7 @@ public class PlayerMovementController : MonoBehaviour
 
     [Header("Movement Settings")]
     [SerializeField] private float movementSpeed = 5f;
+    private bool isFacingRight = true;
 
     [Header("Jump Settings")]
     [SerializeField] private float jumpForce = 10f;
@@ -27,14 +29,12 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     private bool IsGrounded;
 
+    [Header("Unity Events")]
+    public UnityEvent OnDirectionChanged;
+
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
-    }
-
-    private void Update()
-    {
-        
     }
 
     private void FixedUpdate()
@@ -44,6 +44,16 @@ public class PlayerMovementController : MonoBehaviour
     public void HandleMovement(float input)
     {
         _rigidbody2D.linearVelocity = new Vector2(input * movementSpeed, _rigidbody2D.linearVelocity.y);
+        if (input > 0 && !isFacingRight)
+        {
+            OnDirectionChanged?.Invoke();
+            isFacingRight = true;
+        }
+        else if (input < 0 && isFacingRight)
+        {
+            OnDirectionChanged?.Invoke();
+            isFacingRight = false;
+        }
     }
 
     public void HandleJump()
