@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 
 public class PlayerInputController : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class PlayerInputController : MonoBehaviour
     public event Action<float> OnMove;
     public event Action OnJump;
     public event Action OnDash;
+
+    public event Action OnAttackPress;
+    public event Action OnAttackHold;
 
     private void Awake()
     {
@@ -22,6 +26,8 @@ public class PlayerInputController : MonoBehaviour
 
         _gameInputActions.Player.Jump.performed += OnJumpPerformed;
         _gameInputActions.Player.Dash.performed += OnDashPerformed;
+
+        _gameInputActions.Player.Attack.performed += OnAttackPerformed;
 
         _gameInputActions.Player.Enable();
     }
@@ -55,5 +61,17 @@ public class PlayerInputController : MonoBehaviour
     private void OnDashPerformed(InputAction.CallbackContext ctx)
     {
         OnDash?.Invoke();
+    }
+
+    private void OnAttackPerformed(InputAction.CallbackContext ctx)
+    {
+        if(ctx.interaction is PressInteraction)
+        {
+            OnAttackPress?.Invoke();
+        }
+        else if(ctx.interaction is HoldInteraction)
+        {
+            OnAttackHold?.Invoke();
+        }
     }
 }

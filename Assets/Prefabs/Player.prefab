@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 6156163295636093851}
   - component: {fileID: 8009934630810581968}
   - component: {fileID: 150876178324057758}
+  - component: {fileID: 1087671602361284925}
   - component: {fileID: 9033543512406947542}
   - component: {fileID: 5263384050490403440}
   - component: {fileID: 8199634301908379512}
@@ -171,7 +172,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
   movementSpeed: 4
   jumpForce: 14
-  dashForce: 15
   groundedGravityScale: 0
   airGravityScale: 5
   groundCheck1: {fileID: 3982043296070093144}
@@ -196,6 +196,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1087671602361284925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3103766747689865865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb43410a570bb2940ae5f597e04d226e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerActionController
+  weaponHolderPoint: {fileID: 4846700625193398839}
+  weaponPrefab: {fileID: 4740159529745963935, guid: 3861554b27cbfa14fad2a787b32ec97c, type: 3}
 --- !u!114 &9033543512406947542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,7 +306,7 @@ GameObject:
   - component: {fileID: 4846700625193398839}
   - component: {fileID: 8214484377037172574}
   m_Layer: 0
-  m_Name: Triangle
+  m_Name: GunHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -306,13 +320,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5657311336410820669}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7071065, w: 0.7071071}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.5, y: 0, z: 0}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6718470086922284582}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8214484377037172574
 SpriteRenderer:
   serializedVersion: 2
@@ -444,7 +458,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6718470086922284582}
   m_Layer: 0
-  m_Name: Gun
+  m_Name: Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

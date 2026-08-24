@@ -14,8 +14,8 @@ public class PlayerMovementController : MonoBehaviour
     [Header("Jump Settings")]
     [SerializeField] private float jumpForce = 10f;
 
-    [Header("Dash Settings")]
-    [SerializeField] private float dashForce = 15f;
+    /*[Header("Dash Settings")]
+    [SerializeField] private float dashForce = 15f;*/
 
     [Header("Gravity Settings")]
     [SerializeField] private float groundedGravityScale = 0f;
