@@ -9,7 +9,9 @@ public class PlayerMovementController : MonoBehaviour
 
     [Header("Movement Settings")]
     [SerializeField] private float movementSpeed = 5f;
+    private float originalMovementSpeed;
     private bool isFacingRight = true;
+    private float movementInput = 0f;
 
     [Header("Jump Settings")]
     [SerializeField] private float jumpForce = 10f;
@@ -36,20 +38,43 @@ public class PlayerMovementController : MonoBehaviour
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
     }
+    private void Start()
+    {
+        originalMovementSpeed = movementSpeed;
+    }
+    private void Update()
+    {
+        HandleMovement();
+    }
 
     private void FixedUpdate()
     {
         CheckGround();
     }
-    public void HandleMovement(float input)
+    public void HandleMovementInput(float input)
     {
-        _rigidbody2D.linearVelocity = new Vector2(input * movementSpeed, _rigidbody2D.linearVelocity.y);
-        if (input > 0 && !isFacingRight)
+        movementInput = input;
+    }
+    public void HandleMovement()
+    {
+        if (movementInput > 0.1f)
+            movementInput = 1f;
+        else if (movementInput < -0.1f)
+            movementInput = -1f;
+        else
+            movementInput = 0f;
+
+        _rigidbody2D.linearVelocity = new Vector2(
+            movementInput * movementSpeed,
+            _rigidbody2D.linearVelocity.y
+        );
+
+        if (movementInput > 0 && !isFacingRight)
         {
             OnDirectionChanged?.Invoke();
             isFacingRight = true;
         }
-        else if (input < 0 && isFacingRight)
+        else if (movementInput < 0 && isFacingRight)
         {
             OnDirectionChanged?.Invoke();
             isFacingRight = false;
@@ -67,6 +92,25 @@ public class PlayerMovementController : MonoBehaviour
     public void HandleDash()
     {
         
+    }
+    private void HoldMovement(bool hold)
+    {
+        if (hold)
+        {
+            movementSpeed = 0;
+        }
+        else
+        {
+            movementSpeed = originalMovementSpeed;
+        }
+    }
+    public void HandleHoldMovement()
+    {
+        HoldMovement(true);
+    }
+    public void HandleReleaseMovement()
+    {
+        HoldMovement(false);
     }
     private void CheckGround()
     {

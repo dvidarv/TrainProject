@@ -168,6 +168,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9738445a3c8c9f3479c9df19ccaffe7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  weaponData: {fileID: 11400000, guid: 705a9d1fdcc4dd84f9304c5728c92dfc, type: 2}
+  weaponData: {fileID: 11400000, guid: 5b840b34498049a48ad96395cf004627, type: 2}
   weaponShootPoint: {fileID: 2816150737512847811}
   spriteRenderer: {fileID: 1388299719955372498}

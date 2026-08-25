@@ -14,6 +14,9 @@ public class PlayerInputController : MonoBehaviour
     public event Action OnAttackPress;
     public event Action OnAttackHold;
 
+    public event Action OnMoveHold;
+    public event Action OnMoveRelease;
+
     private void Awake()
     {
         _gameInputActions = new GameInputActions();
@@ -29,6 +32,9 @@ public class PlayerInputController : MonoBehaviour
 
         _gameInputActions.Player.Attack.performed += OnAttackPerformed;
 
+        _gameInputActions.Player.HoldMovement.performed += OnMoveHoldPerformed;
+        _gameInputActions.Player.ContinueMovement.performed += OnMoveReleasePerformed;
+
         _gameInputActions.Player.Enable();
     }
 
@@ -39,6 +45,11 @@ public class PlayerInputController : MonoBehaviour
 
         _gameInputActions.Player.Jump.performed -= OnJumpPerformed;
         _gameInputActions.Player.Dash.performed -= OnDashPerformed;
+
+        _gameInputActions.Player.Attack.performed -= OnAttackPerformed;
+
+        _gameInputActions.Player.HoldMovement.performed -= OnMoveHoldPerformed;
+        _gameInputActions.Player.ContinueMovement.performed -= OnMoveReleasePerformed;
 
         _gameInputActions.Player.Disable();
     }
@@ -73,5 +84,15 @@ public class PlayerInputController : MonoBehaviour
         {
             OnAttackHold?.Invoke();
         }
+    }
+
+    private void OnMoveHoldPerformed(InputAction.CallbackContext ctx)
+    {
+        OnMoveHold?.Invoke();
+    }
+
+    private void OnMoveReleasePerformed(InputAction.CallbackContext ctx)
+    {
+        OnMoveRelease?.Invoke();
     }
 }
