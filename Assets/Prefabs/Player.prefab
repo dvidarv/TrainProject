@@ -209,6 +209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActionController
   weaponHolderPoint: {fileID: 4846700625193398839}
+  handPoint: {fileID: 6718470086922284582}
   weaponPrefab: {fileID: 4740159529745963935, guid: 3861554b27cbfa14fad2a787b32ec97c, type: 3}
 --- !u!114 &9033543512406947542
 MonoBehaviour:

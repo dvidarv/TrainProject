@@ -960,6 +960,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6718470086922284582, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6718470086922284582, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.0000008344649
+      objectReference: {fileID: 0}
+    - target: {fileID: 6718470086922284582, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8973260409274682671, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.6950917

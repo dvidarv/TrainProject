@@ -8,6 +8,8 @@ public class PlayerInputController : MonoBehaviour
     private GameInputActions _gameInputActions;
 
     public event Action<float> OnMove;
+    public event Action<Vector2> OnAim;
+
     public event Action OnJump;
     public event Action OnDash;
 
@@ -35,6 +37,9 @@ public class PlayerInputController : MonoBehaviour
         _gameInputActions.Player.HoldMovement.performed += OnMoveHoldPerformed;
         _gameInputActions.Player.ContinueMovement.performed += OnMoveReleasePerformed;
 
+        _gameInputActions.Player.Aim.performed += OnAimPerformed;
+        _gameInputActions.Player.Aim.canceled += OnAimCanceled;
+
         _gameInputActions.Player.Enable();
     }
 
@@ -51,9 +56,14 @@ public class PlayerInputController : MonoBehaviour
         _gameInputActions.Player.HoldMovement.performed -= OnMoveHoldPerformed;
         _gameInputActions.Player.ContinueMovement.performed -= OnMoveReleasePerformed;
 
+        _gameInputActions.Player.Aim.performed -= OnAimPerformed;
+        _gameInputActions.Player.Aim.canceled -= OnAimCanceled;
+
+
         _gameInputActions.Player.Disable();
     }
 
+    //MOVEMENT INPUTS
     private void OnMovePerformed(InputAction.CallbackContext ctx)
     {
         OnMove?.Invoke(ctx.ReadValue<float>());
@@ -63,7 +73,26 @@ public class PlayerInputController : MonoBehaviour
     {
         OnMove?.Invoke(0f);
     }
+    private void OnMoveHoldPerformed(InputAction.CallbackContext ctx)
+    {
+        OnMoveHold?.Invoke();
+    }
 
+    private void OnMoveReleasePerformed(InputAction.CallbackContext ctx)
+    {
+        OnMoveRelease?.Invoke();
+    }
+
+
+    //ACTION INPUTS
+    private void OnAimPerformed(InputAction.CallbackContext ctx)
+    {
+        OnAim?.Invoke(ctx.ReadValue<Vector2>());
+    }
+    private void OnAimCanceled(InputAction.CallbackContext ctx)
+    {
+        OnAim?.Invoke(Vector2.zero);
+    }
     private void OnJumpPerformed(InputAction.CallbackContext ctx)
     {
         OnJump?.Invoke();
@@ -86,13 +115,4 @@ public class PlayerInputController : MonoBehaviour
         }
     }
 
-    private void OnMoveHoldPerformed(InputAction.CallbackContext ctx)
-    {
-        OnMoveHold?.Invoke();
-    }
-
-    private void OnMoveReleasePerformed(InputAction.CallbackContext ctx)
-    {
-        OnMoveRelease?.Invoke();
-    }
 }

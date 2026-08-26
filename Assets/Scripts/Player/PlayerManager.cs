@@ -21,6 +21,8 @@ public class PlayerManager : MonoBehaviour
 
         _playerInputController.OnMoveHold += _playerMovementController.HandleHoldMovement;
         _playerInputController.OnMoveRelease += _playerMovementController.HandleReleaseMovement;
+
+        _playerInputController.OnAim += _playerActionController.HandleAim;
     }
 
     private void OnDestroy()
@@ -34,5 +36,7 @@ public class PlayerManager : MonoBehaviour
 
         _playerInputController.OnMoveHold -= _playerMovementController.HandleHoldMovement;
         _playerInputController.OnMoveRelease -= _playerMovementController.HandleReleaseMovement;
+
+        _playerInputController.OnAim -= _playerActionController.HandleAim;
     }
 }

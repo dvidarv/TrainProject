@@ -5,6 +5,7 @@ public class PlayerActionController : MonoBehaviour
 {
     [Header("Weapon Settings")]
     [SerializeField] private Transform weaponHolderPoint;
+    [SerializeField] private Transform handPoint;
     [SerializeField] private GameObject weaponPrefab;
     private void Start()
     {
@@ -23,6 +24,20 @@ public class PlayerActionController : MonoBehaviour
         if (weapon != null)
         {
             weapon.Shoot();
+        }
+    }
+    public void HandleAim(Vector2 aimDirection)
+    {
+        if (handPoint != null && aimDirection != Vector2.zero)
+        {
+            float angle = Mathf.Atan2(
+                aimDirection.y,
+                Mathf.Abs(aimDirection.x)
+            ) * Mathf.Rad2Deg;
+
+            angle = Mathf.Round(angle / 45f) * 45f;
+
+            handPoint.localRotation = Quaternion.Euler(0f, 0f, angle);
         }
     }
 }
