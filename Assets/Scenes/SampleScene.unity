@@ -798,7 +798,7 @@ GameObject:
   - component: {fileID: 1563947268}
   - component: {fileID: 1563947267}
   m_Layer: 0
-  m_Name: Background (1)
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -816,8 +816,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6dcf1b989f033d40ae79c592ef6fb20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxBackground
-  parallaxEffectMultiplier: {x: 0.7, y: 0}
-  scrollSpeed: 0.7
+  parallaxEffectMultiplier: {x: 0.95, y: 0}
+  scrollSpeed: 0.75
   spriteRenderer: {fileID: 0}
 --- !u!212 &1563947268
 SpriteRenderer:

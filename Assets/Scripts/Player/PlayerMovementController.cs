@@ -112,6 +112,10 @@ public class PlayerMovementController : MonoBehaviour
     {
         HoldMovement(false);
     }
+    public void StopMotion()
+    {
+        HandleMovementInput(0f);
+    }
     private void CheckGround()
     {
         IsGrounded = Physics2D.OverlapCircle(
