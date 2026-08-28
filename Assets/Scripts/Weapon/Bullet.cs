@@ -14,5 +14,7 @@ public class Bullet : MonoBehaviour
     {
         this.damage = damage;
         rb.linearVelocity = direction.normalized * bulletSpeed;
+
+        Destroy(gameObject, 3f);
     }
 }
