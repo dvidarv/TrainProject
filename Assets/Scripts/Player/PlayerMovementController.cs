@@ -132,7 +132,6 @@ public class PlayerMovementController : MonoBehaviour
             groundLayer
         );
 
-        Debug.Log("IsGrounded: " + IsGrounded);
 
         if (IsGrounded)
         {

@@ -17,5 +17,5 @@ MonoBehaviour:
   damage: 4
   rateOfFire: 1.5
   reloadTime: 3
-  bulletSpeed: 25
+  bulletSpeed: 15
   bulletPrefab: {fileID: 7686046261527806131, guid: bc362c89b98847b4eaccfea45d271ff3, type: 3}

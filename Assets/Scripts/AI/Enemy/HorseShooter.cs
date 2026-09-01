@@ -35,8 +35,9 @@ public class HorseShooter : Base_EnemyBehavior
             shootTimer = shootCooldown;
         }
     }
-    private void OnDrawGizmosSelected()
+    protected override void OnDrawGizmosSelected()
     {
+        base.OnDrawGizmosSelected();
         Gizmos.DrawWireSphere(transform.position, detectionRange);
     }
 }
