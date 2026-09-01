@@ -3,7 +3,8 @@ using UnityEngine;
 public enum VehicleState
 {
     Reaching,
-    FakeMoving,
+    Moving,
+    Retreating,
     Destroyed
 }
 public class Base_Vehicle : MonoBehaviour
@@ -11,6 +12,7 @@ public class Base_Vehicle : MonoBehaviour
     [Header("Vehicle Speed Settings")]
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float fakeDestroySpeed = -10f;
+    [SerializeField] private float retreatSpeed = 4f;
 
     [Header("Vehicle State Settings")]
     private VehicleState currentVehicleState;
@@ -42,9 +44,11 @@ public class Base_Vehicle : MonoBehaviour
     }
     private void Update()
     {
-        if(transform.position == (Vector3)targetPosition && currentVehicleState == VehicleState.Reaching)
+        Debug.Log($"Current Vehicle State: {currentVehicleState}");
+
+        if (transform.position == (Vector3)targetPosition && currentVehicleState == VehicleState.Reaching)
         {
-            ChangeState(VehicleState.FakeMoving);
+            ChangeState(VehicleState.Moving);
         }
 
         switch (currentVehicleState)
@@ -52,8 +56,11 @@ public class Base_Vehicle : MonoBehaviour
             case VehicleState.Reaching:
                 HandleReaching();
                 break;
-            case VehicleState.FakeMoving:
-                HandleFakeMovement();
+            case VehicleState.Moving:
+                HandleMovement();
+                break;
+            case VehicleState.Retreating:
+                HandleRetreat();
                 break;
             case VehicleState.Destroyed:
                 HandleDestroy();
@@ -68,8 +75,11 @@ public class Base_Vehicle : MonoBehaviour
             case VehicleState.Reaching:
                 OnReachingEnter();
                 break;
-            case VehicleState.FakeMoving:
-                OnFakeMovingEnter();
+            case VehicleState.Moving:
+                OnMovingEnter();
+                break;
+            case VehicleState.Retreating:
+                OnRetreatingEnter();
                 break;
             case VehicleState.Destroyed:
                 OnDestroyedEnter();
@@ -85,8 +95,11 @@ public class Base_Vehicle : MonoBehaviour
             case VehicleState.Reaching:
                 OnReachingExit();
                 break;
-            case VehicleState.FakeMoving:
-                OnFakeMovingExit();
+            case VehicleState.Moving:
+                OnMovingExit();
+                break;
+            case VehicleState.Retreating:
+                OnRetreatingExit();
                 break;
             case VehicleState.Destroyed:
                 OnDestroyedExit();
@@ -99,9 +112,13 @@ public class Base_Vehicle : MonoBehaviour
     {
         transform.position = Vector2.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
     }
-    private void HandleFakeMovement()
+    private void HandleMovement()
     {
-
+        CheckRemainingRiders();
+    }
+    private void HandleRetreat()
+    {
+        Retreat();
     }
     public void HandleDestroy()
     {
@@ -118,13 +135,21 @@ public class Base_Vehicle : MonoBehaviour
     {
         // Custom behavior for when the vehicle exits the Reaching state
     }
-    protected virtual void OnFakeMovingEnter()
+    protected virtual void OnMovingEnter()
     {
         TellRidersToAttack();
     }
-    protected virtual void OnFakeMovingExit()
+    protected virtual void OnMovingExit()
     {
-        // Custom behavior for when the vehicle exits the FakeMoving state
+        // Custom behavior for when the vehicle exits the Moving state
+    }
+    protected virtual void OnRetreatingEnter()
+    {
+        Destroy(gameObject, 5f); // Destroy the vehicle after 5 seconds of retreating
+    }
+    protected virtual void OnRetreatingExit()
+    {
+        // Custom behavior for when the vehicle exits the Retreating state
     }
     protected virtual void OnDestroyedEnter()
     {
@@ -164,5 +189,29 @@ public class Base_Vehicle : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void CheckRemainingRiders()
+    {
+        foreach (Transform riderPosition in raidersPositions)
+        {
+            if (riderPosition.childCount > 0)
+            {
+                for (int i = 0; i < riderPosition.childCount; i++)
+                {
+                    if (riderPosition.GetChild(i).gameObject.activeInHierarchy)
+                    {
+                        return; // Still have a rider
+                    }
+                }
+            }
+        }
+
+        // No active riders remain
+        ChangeState(VehicleState.Retreating);
+    }
+    private void Retreat()
+    {
+        transform.position = Vector2.MoveTowards(transform.position, new Vector2(-10f, -10f), retreatSpeed * Time.deltaTime);
     }
 }

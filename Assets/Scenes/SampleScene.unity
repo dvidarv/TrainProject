@@ -129,11 +129,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
       propertyPath: targetPosition.x
-      value: -4
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
       propertyPath: targetPosition.y
-      value: -2.2
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 6277976681702021082, guid: da087ae8388287347bb8a530823a8abc, type: 3}
       propertyPath: m_Name

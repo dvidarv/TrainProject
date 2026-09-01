@@ -17,6 +17,8 @@ public class Weapon : MonoBehaviour
     [Header("Sprite Renderer")]
     [SerializeField] private SpriteRenderer spriteRenderer;
 
+    [SerializeField] private LayerMask whatIsTarget;
+
     private void Start()
     {
         if (weaponData != null)
@@ -60,7 +62,7 @@ public class Weapon : MonoBehaviour
                     Bullet bullet = bulletInstance.GetComponent<Bullet>();
                     if (bullet != null)
                     {
-                        bullet.InitBullet(damage, weaponShootPoint.right * weaponShootPoint.transform.lossyScale.x, bulletSpeed);
+                        bullet.InitBullet(damage, weaponShootPoint.right * weaponShootPoint.transform.lossyScale.x, bulletSpeed, whatIsTarget);
                     }
                     shootTimer = 0f;
                 }

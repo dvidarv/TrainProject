@@ -5,7 +5,10 @@ public class Rail : MonoBehaviour
 {
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        IDamageable damageable = collision.GetComponent<IDamageable>();
-        damageable?.TryTakeDamage(500);
+        if (collision.CompareTag("Player"))
+        {
+            IDamageable damageable = collision.GetComponent<IDamageable>();
+            damageable?.TryTakeDamage(500);
+        }
     }
 }

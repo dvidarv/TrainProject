@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 4123759387255719180}
   - component: {fileID: 1691400761522700322}
   m_Layer: 0
-  m_Name: EnemyWeapon
+  m_Name: Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -168,6 +168,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9738445a3c8c9f3479c9df19ccaffe7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  weaponData: {fileID: 11400000, guid: 49da9807441d98e4293230647d07c98d, type: 2}
+  weaponData: {fileID: 11400000, guid: 5b840b34498049a48ad96395cf004627, type: 2}
   weaponShootPoint: {fileID: 2816150737512847811}
   spriteRenderer: {fileID: 1388299719955372498}
+  whatIsTarget:
+    serializedVersion: 2
+    m_Bits: 256
