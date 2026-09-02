@@ -140,7 +140,7 @@ public class PlayerMovementController : MonoBehaviour
         {
             _rigidbody2D.gravityScale = groundedGravityScale;
 
-            if (_rigidbody2D.linearVelocity.y < 0f)
+            if (_rigidbody2D.linearVelocity.y <= 0f)
             {
                 _rigidbody2D.linearVelocity = new Vector2(
                     _rigidbody2D.linearVelocity.x,

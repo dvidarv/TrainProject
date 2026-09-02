@@ -27,18 +27,8 @@ public class ParallaxBackground : MonoBehaviour
 
         textureUnitSizeX = texture.width / sprite.pixelsPerUnit;
     }
-
-    private void LateUpdate()
+    private void Update()
     {
-        // Movement caused by the camera
-        Vector3 deltaMovement = cameraTransform.position - lastCameraPosition;
-
-        transform.position += new Vector3(
-            deltaMovement.x * parallaxEffectMultiplier.x,
-            deltaMovement.y * parallaxEffectMultiplier.y,
-            0f
-        );
-
         // Constant background movement
         transform.position += Vector3.left * scrollSpeed * Time.deltaTime;
 
@@ -56,5 +46,18 @@ public class ParallaxBackground : MonoBehaviour
                 transform.position.z
             );
         }
+    }
+
+    private void LateUpdate()
+    {
+        // Movement caused by the camera
+        Vector3 deltaMovement = cameraTransform.position - lastCameraPosition;
+
+        transform.position += new Vector3(
+            deltaMovement.x * parallaxEffectMultiplier.x,
+            deltaMovement.y * parallaxEffectMultiplier.y,
+            0f
+        );
+
     }
 }
