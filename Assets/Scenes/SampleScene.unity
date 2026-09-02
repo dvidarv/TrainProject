@@ -592,7 +592,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
   playerTransform: {fileID: 1551270901}
-  cameraOffset: {x: 0, y: 0}
+  cameraOffset: {x: 0, y: 2}
   followPlayer: 1
 --- !u!114 &519420034
 MonoBehaviour:

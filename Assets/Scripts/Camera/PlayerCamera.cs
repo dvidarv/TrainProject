@@ -9,7 +9,7 @@ public class PlayerCamera : MonoBehaviour
     {
         if (followPlayer && playerTransform != null)
         {
-            Vector3 newPosition = new Vector3(playerTransform.position.x + cameraOffset.x, playerTransform.position.y + cameraOffset.y, -10f);
+            Vector3 newPosition = new Vector3(playerTransform.position.x + cameraOffset.x, cameraOffset.y, -10f);
             transform.position = newPosition;
         }
     }
