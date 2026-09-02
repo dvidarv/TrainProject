@@ -9,6 +9,7 @@ public class PlayerMovementController : MonoBehaviour
 
     [Header("Movement Settings")]
     [SerializeField] private float movementSpeed = 5f;
+    [SerializeField] private float movementDeathZone = 0.3f;
     private float originalMovementSpeed;
     private bool isFacingRight = true;
     private float movementInput = 0f;
@@ -55,26 +56,28 @@ public class PlayerMovementController : MonoBehaviour
     {
         movementInput = input;
     }
+
     public void HandleMovement()
     {
-        if (movementInput > 0.1f)
-            movementInput = 1f;
-        else if (movementInput < -0.1f)
-            movementInput = -1f;
-        else
-            movementInput = 0f;
+        float movementDirection = 0f;
+
+        if (movementInput > movementDeathZone)
+            movementDirection = 1f;
+        else if (movementInput < -movementDeathZone)
+            movementDirection = -1f;
 
         _rigidbody2D.linearVelocity = new Vector2(
-            movementInput * movementSpeed,
+            movementDirection * movementSpeed,
             _rigidbody2D.linearVelocity.y
         );
 
-        if (movementInput > 0 && !isFacingRight)
+        // Only change facing when there is a meaningful input
+        if (movementDirection > 0 && !isFacingRight)
         {
             OnDirectionChanged?.Invoke();
             isFacingRight = true;
         }
-        else if (movementInput < 0 && isFacingRight)
+        else if (movementDirection < 0 && isFacingRight)
         {
             OnDirectionChanged?.Invoke();
             isFacingRight = false;

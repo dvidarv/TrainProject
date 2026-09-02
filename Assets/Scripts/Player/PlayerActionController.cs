@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 
 public class PlayerActionController : MonoBehaviour
@@ -28,16 +28,26 @@ public class PlayerActionController : MonoBehaviour
     }
     public void HandleAim(Vector2 aimDirection)
     {
-        if (handPoint != null && aimDirection != Vector2.zero)
+        if (handPoint == null)
+            return;
+
+        float angle;
+
+        if (aimDirection.magnitude > 0.1f)
         {
-            float angle = Mathf.Atan2(
+            angle = Mathf.Atan2(
                 aimDirection.y,
                 Mathf.Abs(aimDirection.x)
             ) * Mathf.Rad2Deg;
 
             angle = Mathf.Round(angle / 45f) * 45f;
-
-            handPoint.localRotation = Quaternion.Euler(0f, 0f, angle);
         }
+        else
+        {
+            // No aim input = neutral/horizontal aim
+            angle = 0f;
+        }
+
+        handPoint.localRotation = Quaternion.Euler(0f, 0f, angle);
     }
 }

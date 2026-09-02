@@ -81,6 +81,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
   movementSpeed: 4
+  movementDeathZone: 0.5
   jumpForce: 14
   groundedGravityScale: 0
   airGravityScale: 5
