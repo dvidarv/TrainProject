@@ -16,7 +16,6 @@ public class Base_Vehicle : MonoBehaviour
 
     [Header("Vehicle State Settings")]
     private VehicleState currentVehicleState;
-    [SerializeField] private VehicleState initialVehicleState = VehicleState.Reaching;
 
     [SerializeField] private Transform[] raidersPositions;
     [SerializeField] private GameObject[] raidersPrefabs;
@@ -25,7 +24,7 @@ public class Base_Vehicle : MonoBehaviour
 
     private void Start()
     {
-        InitVehicle(targetPosition, initialVehicleState);
+        VehiclePositioningSystem.Instance.AssignVehicleToPosition(this);
     }
     public void InitVehicle(Vector2 targetPosition, VehicleState initialState)
     {
@@ -145,6 +144,7 @@ public class Base_Vehicle : MonoBehaviour
     }
     protected virtual void OnRetreatingEnter()
     {
+        GlobalObjectManager.Instance.UnregisterVehicle(this);
         Destroy(gameObject, 5f); // Destroy the vehicle after 5 seconds of retreating
     }
     protected virtual void OnRetreatingExit()

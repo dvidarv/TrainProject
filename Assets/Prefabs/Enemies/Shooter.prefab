@@ -247,7 +247,7 @@ MonoBehaviour:
   groundedGravityScale: 0
   airGravityScale: 1
   enableGravityDelay: 0.1
-  jumpForce: 7
+  jumpForce: 10
   detectionRange: 15
   playerLayer:
     serializedVersion: 2
