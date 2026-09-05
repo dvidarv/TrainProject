@@ -24,7 +24,7 @@ public class Base_Vehicle : MonoBehaviour
 
     private void Start()
     {
-        VehiclePositioningSystem.Instance.AssignVehicleToPosition(this);
+        InitVehicle(targetPosition, VehicleState.Reaching);
     }
     public void InitVehicle(Vector2 targetPosition, VehicleState initialState)
     {
@@ -144,7 +144,6 @@ public class Base_Vehicle : MonoBehaviour
     }
     protected virtual void OnRetreatingEnter()
     {
-        GlobalObjectManager.Instance.UnregisterVehicle(this);
         Destroy(gameObject, 5f); // Destroy the vehicle after 5 seconds of retreating
     }
     protected virtual void OnRetreatingExit()
