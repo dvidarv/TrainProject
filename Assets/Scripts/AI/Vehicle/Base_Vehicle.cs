@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public enum VehicleState
@@ -10,25 +11,33 @@ public enum VehicleState
 public class Base_Vehicle : MonoBehaviour
 {
     [Header("Vehicle Speed Settings")]
-    [SerializeField] private float moveSpeed = 3f;
+    [SerializeField] private Vector2 moveSpeedRange = new Vector2(2f, 4f);
+    private float moveSpeed;
     [SerializeField] private float fakeDestroySpeed = -10f;
     [SerializeField] private float retreatSpeed = 4f;
 
     [Header("Vehicle State Settings")]
     private VehicleState currentVehicleState;
 
+    [Header("Vehicle Initialization Settings")]
+    [SerializeField] private Vector2 initialMovementDelayRange = new Vector2(0f, 5f);
+
     [SerializeField] private Transform[] raidersPositions;
     [SerializeField] private GameObject[] raidersPrefabs;
 
-    [SerializeField] private Vector2 targetPosition;
+    [SerializeField] private Vector3 localTargetPosition;
+    private Vector3 worldTargetPosition;
 
     private void Start()
     {
-        InitVehicle(targetPosition, VehicleState.Reaching);
+        worldTargetPosition = transform.position + localTargetPosition;
+        moveSpeed = 0f; // Start with zero speed until the delay is over
+        InitVehicle(worldTargetPosition, VehicleState.Reaching);
+        StartCoroutine(DelayInitialMovementCoroutine());
     }
-    public void InitVehicle(Vector2 targetPosition, VehicleState initialState)
+    public void InitVehicle(Vector3 targetPosition, VehicleState initialState)
     {
-        this.targetPosition = targetPosition;
+        this.localTargetPosition = targetPosition;
         ChangeState(initialState);
         SpawnRiders();
     }
@@ -43,9 +52,8 @@ public class Base_Vehicle : MonoBehaviour
     }
     private void Update()
     {
-        Debug.Log($"Current Vehicle State: {currentVehicleState}");
 
-        if (transform.position == (Vector3)targetPosition && currentVehicleState == VehicleState.Reaching)
+        if (transform.position == worldTargetPosition && currentVehicleState == VehicleState.Reaching)
         {
             ChangeState(VehicleState.Moving);
         }
@@ -109,7 +117,7 @@ public class Base_Vehicle : MonoBehaviour
 
     private void HandleReaching()
     {
-        transform.position = Vector2.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, worldTargetPosition, moveSpeed * Time.deltaTime);
     }
     private void HandleMovement()
     {
@@ -122,7 +130,7 @@ public class Base_Vehicle : MonoBehaviour
     public void HandleDestroy()
     {
         // Move the vehicle downwards to simulate destruction
-        transform.position = Vector2.MoveTowards(transform.position, new Vector2(-20f, 0f), fakeDestroySpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, new Vector3(-20f, 0f, 0f), fakeDestroySpeed * Time.deltaTime);
     }
 
 
@@ -211,6 +219,17 @@ public class Base_Vehicle : MonoBehaviour
     }
     private void Retreat()
     {
-        transform.position = Vector2.MoveTowards(transform.position, new Vector2(-10f, -10f), retreatSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, new Vector3(-10f, -10f, 0f), retreatSpeed * Time.deltaTime);
+    }
+
+    private IEnumerator DelayInitialMovementCoroutine()
+    {
+        float delay = Random.Range(initialMovementDelayRange.x, initialMovementDelayRange.y);
+        yield return new WaitForSeconds(delay);
+        moveSpeed = GetRandomMoveSpeed();
+    }
+    private float GetRandomMoveSpeed()
+    {
+        return Random.Range(moveSpeedRange.x, moveSpeedRange.y);
     }
 }
