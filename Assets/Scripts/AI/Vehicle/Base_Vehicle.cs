@@ -14,13 +14,16 @@ public class Base_Vehicle : MonoBehaviour
     [SerializeField] private Vector2 moveSpeedRange = new Vector2(2f, 4f);
     private float moveSpeed;
     [SerializeField] private float fakeDestroySpeed = -10f;
-    [SerializeField] private float retreatSpeed = 4f;
 
     [Header("Vehicle State Settings")]
     private VehicleState currentVehicleState;
 
     [Header("Vehicle Initialization Settings")]
     [SerializeField] private Vector2 initialMovementDelayRange = new Vector2(0f, 5f);
+    
+    [Header("Vehicle Retreat Settings")]
+    [SerializeField] private float retreatSpeed = 4f;
+    [SerializeField] private Vector2 retreatTargetLocation = new Vector2(-5f, -20f);
 
     [SerializeField] private Transform[] raidersPositions;
     [SerializeField] private GameObject[] raidersPrefabs;
@@ -219,7 +222,7 @@ public class Base_Vehicle : MonoBehaviour
     }
     private void Retreat()
     {
-        transform.position = Vector3.MoveTowards(transform.position, new Vector3(-10f, -10f, 0f), retreatSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, new Vector3(retreatTargetLocation.x, retreatTargetLocation.y, transform.position.z), retreatSpeed * Time.deltaTime);
     }
 
     private IEnumerator DelayInitialMovementCoroutine()

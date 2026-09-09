@@ -32,6 +32,9 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     private bool IsGrounded;
 
+    [Header("Death Settings")]
+    private bool isDead = false;
+
     [Header("Unity Events")]
     public UnityEvent OnDirectionChanged;
 
@@ -45,11 +48,15 @@ public class PlayerMovementController : MonoBehaviour
     }
     private void Update()
     {
+        if (isDead) return;
+
         HandleMovement();
     }
 
     private void FixedUpdate()
     {
+        if (isDead) return;
+
         CheckGround();
     }
     public void HandleMovementInput(float input)
@@ -150,8 +157,16 @@ public class PlayerMovementController : MonoBehaviour
         }
         else
         {
+            Debug.Log("Player is in the air");
             _rigidbody2D.gravityScale = airGravityScale;
         }
+    }
+    public void HandleDeath()
+    {
+        isDead = true;
+        _rigidbody2D.gravityScale = groundedGravityScale;
+        _rigidbody2D.linearVelocity = Vector2.zero;
+        StopMotion();
     }
 
     // =========================================================

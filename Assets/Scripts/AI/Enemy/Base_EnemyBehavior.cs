@@ -45,6 +45,7 @@ public class Base_EnemyBehavior : MonoBehaviour
     }
     protected virtual void Start()
     {
+        GlobalObjectManager.Instance.RegisterEnemy(this);
         ChangeState(initialState);
     }
 
@@ -153,7 +154,8 @@ public class Base_EnemyBehavior : MonoBehaviour
     }
     protected virtual void OnDeadStateEnter()
     {
-        // Handle entering dead state
+        GlobalObjectManager.Instance.UnregisterEnemy(this);
+        Destroy(gameObject);
     }
     protected virtual void OnDeadStateExit()
     {
@@ -226,5 +228,9 @@ public class Base_EnemyBehavior : MonoBehaviour
     protected virtual void OnDrawGizmosSelected()
     {
 
+    }
+    public virtual void HandleDeath()
+    {
+        ChangeState(EnemyState.Dead);
     }
 }

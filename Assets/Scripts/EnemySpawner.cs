@@ -3,7 +3,7 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [Header("Spawn")]
-    [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private GameObject[] enemyPrefabs;
     [SerializeField] private int spawnAmount = 5;
 
     [Header("Spawn Area")]
@@ -16,11 +16,6 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] private LayerMask vehicleLayerMask;
 
-    //Debugging purposes
-    private void Start()
-    {
-        SpawnEnemies();
-    }
     public void SpawnEnemies()
     {
         for (int i = 0; i < spawnAmount; i++)
@@ -37,7 +32,11 @@ public class EnemySpawner : MonoBehaviour
 
             if (IsPositionFree(new Vector2(randomPosition.x, randomPosition.y)))
             {
-                Instantiate(enemyPrefab, randomPosition, Quaternion.identity);
+                GameObject prefab = GetRandomPrefab();
+                if (prefab != null)
+                {
+                    Instantiate(prefab, randomPosition, Quaternion.identity);
+                }
                 return;
             }
         }
@@ -77,6 +76,12 @@ public class EnemySpawner : MonoBehaviour
         }
 
         return true;
+    }
+    private GameObject GetRandomPrefab()
+    {
+        if (enemyPrefabs.Length == 0) return null;
+        int index = Random.Range(0, enemyPrefabs.Length);
+        return enemyPrefabs[index];
     }
 
     private void OnDrawGizmosSelected()
