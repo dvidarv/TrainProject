@@ -202,16 +202,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 624167dfda8e0244e9057b91ca471d9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Horse
-  moveSpeedRange: {x: 1.5, y: 3}
+  moveSpeedRange: {x: 1.5, y: 2.4}
   fakeDestroySpeed: -10
-  initialMovementDelayRange: {x: 0, y: 3}
+  initialMovementDelayRange: {x: 2, y: 4}
   retreatSpeed: 4
   retreatTargetLocation: {x: -5, y: -20}
   raidersPositions:
   - {fileID: 4886222217323484962}
   raidersPrefabs:
   - {fileID: 5185363181566145908, guid: 65c7990f26ae69247b8a165d57840688, type: 3}
-  localTargetPosition: {x: 5, y: 8, z: 0}
+  localTargetPosition: {x: 30, y: 10.5, z: 0}
 --- !u!61 &7442393781219394309
 BoxCollider2D:
   m_ObjectHideFlags: 0

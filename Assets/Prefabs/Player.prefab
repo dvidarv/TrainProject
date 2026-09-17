@@ -172,9 +172,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36e94bf596e897549b719164a14db8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementController
-  movementSpeed: 5
+  movementSpeed: 6
   movementDeathZone: 0.5
-  jumpForce: 17
+  jumpForce: 18
   groundedGravityScale: 0
   airGravityScale: 7
   groundCheck1: {fileID: 3982043296070093144}

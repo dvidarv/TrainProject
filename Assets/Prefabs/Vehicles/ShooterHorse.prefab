@@ -9,12 +9,28 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
+      propertyPath: moveSpeedRange.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
+      propertyPath: moveSpeedRange.y
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
       propertyPath: localTargetPosition.x
-      value: 40
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
       propertyPath: localTargetPosition.y
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
+      propertyPath: initialMovementDelayRange.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
+      propertyPath: initialMovementDelayRange.y
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5738824731908129095, guid: da087ae8388287347bb8a530823a8abc, type: 3}
       propertyPath: 'raidersPrefabs.Array.data[0]'

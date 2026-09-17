@@ -154,7 +154,7 @@ MonoBehaviour:
   airGravityScale: 1
   enableGravityDelay: 0.5
   jumpForce: 5
-  detectionRange: 15
+  detectionRange: 20
   playerLayer:
     serializedVersion: 2
     m_Bits: 128

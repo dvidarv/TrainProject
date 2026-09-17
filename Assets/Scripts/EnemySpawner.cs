@@ -83,6 +83,10 @@ public class EnemySpawner : MonoBehaviour
         int index = Random.Range(0, enemyPrefabs.Length);
         return enemyPrefabs[index];
     }
+    public void SetSpawnWidth(float width)
+    {
+        spawnWidth = width;
+    }
 
     private void OnDrawGizmosSelected()
     {
