@@ -211,7 +211,7 @@ MonoBehaviour:
   - {fileID: 4886222217323484962}
   raidersPrefabs:
   - {fileID: 5185363181566145908, guid: 65c7990f26ae69247b8a165d57840688, type: 3}
-  localTargetPosition: {x: 30, y: 10.5, z: 0}
+  localTargetPosition: {x: 10, y: 10.5, z: 0}
 --- !u!61 &7442393781219394309
 BoxCollider2D:
   m_ObjectHideFlags: 0

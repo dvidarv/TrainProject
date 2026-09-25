@@ -1433,7 +1433,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7664230059110079219, guid: d010aedec977e79428923bd6cb2765f2, type: 3}
       propertyPath: wagonPrefabs.Array.size
-      value: 14
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7664230059110079219, guid: d010aedec977e79428923bd6cb2765f2, type: 3}
       propertyPath: enemySpawners.Array.size

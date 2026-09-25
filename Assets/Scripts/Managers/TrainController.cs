@@ -134,7 +134,7 @@ public class TrainController : MonoBehaviour
         {
             enemySpawner.transform.position =
                 enemySpawner.transform.position +
-                Vector3.left * (trainLength  + spawnPadding);
+                Vector3.left * (trainLength/2  + spawnPadding);
 
             // Make the spawn area wider as the train gets longer.
             enemySpawner.SetSpawnWidth(trainLength + spawnPadding * 2f);
