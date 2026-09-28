@@ -16,8 +16,8 @@ public class PlayerManager : MonoBehaviour
         _playerInputController.OnJump += _playerMovementController.HandleJump;
         _playerInputController.OnDash += _playerMovementController.HandleDash;
 
-        _playerInputController.OnAttackPress += _playerActionController.HandleShoot;
-        _playerInputController.OnAttackHold += _playerActionController.HandleShoot;
+        _playerInputController.OnAttackPress += _playerActionController.HandleAttack;
+        _playerInputController.OnAttackHold += _playerActionController.HandleAttack;
 
         _playerInputController.OnMoveHold += _playerMovementController.HandleHoldMovement;
         _playerInputController.OnMoveRelease += _playerMovementController.HandleReleaseMovement;
@@ -31,8 +31,8 @@ public class PlayerManager : MonoBehaviour
         _playerInputController.OnJump -= _playerMovementController.HandleJump;
         _playerInputController.OnDash -= _playerMovementController.HandleDash;
 
-        _playerInputController.OnAttackPress -= _playerActionController.HandleShoot;
-        _playerInputController.OnAttackHold -= _playerActionController.HandleShoot;
+        _playerInputController.OnAttackPress -= _playerActionController.HandleAttack;
+        _playerInputController.OnAttackHold -= _playerActionController.HandleAttack;
 
         _playerInputController.OnMoveHold -= _playerMovementController.HandleHoldMovement;
         _playerInputController.OnMoveRelease -= _playerMovementController.HandleReleaseMovement;

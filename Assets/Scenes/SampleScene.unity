@@ -119,60 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &22810127
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 22810129}
-  - component: {fileID: 22810128}
-  m_Layer: 0
-  m_Name: EnemySpawner (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &22810128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 22810127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc77e3d3286b0854584a91bbf2b55b03, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefabs:
-  - {fileID: 4539202248874808284, guid: 83848d049d426044f96c310d58bf5f5e, type: 3}
-  spawnAmount: 4
-  spawnWidth: 25
-  spawnHeight: 0.5
-  minimumDistance: 2
-  maxAttempts: 20
-  vehicleLayerMask:
-    serializedVersion: 2
-    m_Bits: 1024
---- !u!4 &22810129
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 22810127}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: -11.5, z: -2.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &92911701
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,7 +204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
   enemySpawners:
   - {fileID: 92911702}
-  - {fileID: 22810128}
+  - {fileID: 0}
   firstWaveDelay: 5
   waveInterval: 10
   totalWaves: 5
@@ -476,7 +422,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 15
+  orthographic size: 12
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -501,7 +447,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0000009536743, y: 5, z: -10}
+  m_LocalPosition: {x: 0.00000047683716, y: 10.5, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1119,13 +1065,13 @@ MonoBehaviour:
     ScreenPosition: {x: 0, y: 0}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.3, y: 0.5}
+      Size: {x: 0.3, y: 0.1}
     HardLimits:
       Enabled: 0
       Size: {x: 0.8, y: 1.2}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
-  TargetOffset: {x: 0, y: -2.5, z: 0}
+  TargetOffset: {x: 0, y: 3, z: 0}
   Damping: {x: 0.5, y: 1, z: 1}
   Lookahead:
     Enabled: 0
@@ -1157,7 +1103,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 34
-    OrthographicSize: 15
+    OrthographicSize: 12
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -1184,7 +1130,7 @@ Transform:
   m_GameObject: {fileID: 1413759383}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0000009536743, y: 5, z: -10}
+  m_LocalPosition: {x: 0.00000047683716, y: 10.5, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1310,6 +1256,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1087671602361284925, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: boxSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1087671602361284925, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: boxSize.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1087671602361284925, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: boxOffset.y
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1087671602361284925, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: attackDistance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1087671602361284925, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: enemyLayer.m_Bits
+      value: 256
+      objectReference: {fileID: 0}
     - target: {fileID: 3103766747689865865, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1433,7 +1399,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7664230059110079219, guid: d010aedec977e79428923bd6cb2765f2, type: 3}
       propertyPath: wagonPrefabs.Array.size
-      value: 7
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7664230059110079219, guid: d010aedec977e79428923bd6cb2765f2, type: 3}
       propertyPath: enemySpawners.Array.size
@@ -1486,7 +1452,7 @@ PrefabInstance:
     - target: {fileID: 7664230059110079219, guid: d010aedec977e79428923bd6cb2765f2, type: 3}
       propertyPath: 'enemySpawners.Array.data[1]'
       value: 
-      objectReference: {fileID: 22810128}
+      objectReference: {fileID: 0}
     - target: {fileID: 7664230059110079219, guid: d010aedec977e79428923bd6cb2765f2, type: 3}
       propertyPath: 'wagonPrefabs.Array.data[10]'
       value: 
@@ -1520,7 +1486,6 @@ SceneRoots:
   - {fileID: 645517747}
   - {fileID: 1548649218763108470}
   - {fileID: 92911703}
-  - {fileID: 22810129}
   - {fileID: 370353134}
   - {fileID: 706787944}
   - {fileID: 1093013371}
