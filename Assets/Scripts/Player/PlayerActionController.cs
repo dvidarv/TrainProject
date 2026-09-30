@@ -3,35 +3,20 @@ using UnityEngine.Events;
 
 public class PlayerActionController : MonoBehaviour
 {
-    /*[Header("Weapon Settings")]
-    [SerializeField] private Transform weaponHolderPoint;
-    [SerializeField] private Transform handPoint;
-    [SerializeField] private GameObject weaponPrefab;*/
-
     [SerializeField] private Vector2 boxSize = new Vector2(1.5f, 1f);
     [SerializeField] private Vector2 boxOffset = new Vector2(0f, 0f);
     [SerializeField] private float attackDistance = 1f;
     [SerializeField] private int damage = 10;
     [SerializeField] private LayerMask enemyLayer;
+
+    [Header("Attack Visual")]
+    [SerializeField] private float visualDuration = 0.1f;
     private void Start()
     {
-        //DetectWeapon();
+        
     }
-    /*private void DetectWeapon()
-    {
-        if (weaponPrefab != null && weaponHolderPoint != null)
-        {
-            Instantiate(weaponPrefab, weaponHolderPoint.position, weaponHolderPoint.rotation, weaponHolderPoint);
-        }
-    }*/
     public void HandleAttack()
     {
-        /*Weapon weapon = weaponHolderPoint.GetComponentInChildren<Weapon>();
-        if (weapon != null)
-        {
-            weapon.Shoot();
-        }*/
-
         Vector2 direction = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
         Vector2 origin = (Vector2)transform.position + direction * attackDistance + boxOffset;
 
@@ -53,31 +38,23 @@ public class PlayerActionController : MonoBehaviour
                 damageable.TryTakeDamage(damage);
             }
         }
+        ShowAttackBox(origin);
     }
-    public void HandleAim(Vector2 aimDirection)
+    private void ShowAttackBox(Vector2 position)
     {
-        /*if (handPoint == null)
-            return;
+        GameObject visual = GameObject.CreatePrimitive(PrimitiveType.Quad);
 
-        float angle;
+        visual.transform.position = position;
+        visual.transform.localScale = new Vector3(
+            boxSize.x,
+            boxSize.y,
+            1f
+        );
 
-        if (aimDirection.magnitude > 0.1f)
-        {
-            angle = Mathf.Atan2(
-                aimDirection.y,
-                Mathf.Abs(aimDirection.x)
-            ) * Mathf.Rad2Deg;
+        // Prevent the visual from interfering with gameplay
+        Destroy(visual.GetComponent<Collider>());
 
-            angle = Mathf.Round(angle / 45f) * 45f;
-        }
-        else
-        {
-            // No aim input = neutral/horizontal aim
-            angle = 0f;
-        }
-
-        handPoint.localRotation = Quaternion.Euler(0f, 0f, angle);
-        */
+        Destroy(visual, visualDuration);
     }
 
     private void OnDrawGizmosSelected()

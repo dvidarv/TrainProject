@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [RequireComponent(typeof(Rigidbody2D))]
-[RequireComponent(typeof(BoxCollider2D))]
+//[RequireComponent(typeof(BoxCollider2D))]
 public class PlayerMovementController : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
@@ -15,21 +15,17 @@ public class PlayerMovementController : MonoBehaviour
     private float movementInput = 0f;
 
     [Header("Jump Settings")]
-    [SerializeField] private float jumpForce = 10f;
+    [SerializeField] private float jumpSpeed = 10f;
+    [SerializeField] private float jumpGravity = 25f;
+    [SerializeField] private float jumpCutGravity = 45f;
+    [SerializeField] private float fallSpeed = 8f;
 
-    /*[Header("Dash Settings")]
-    [SerializeField] private float dashForce = 15f;*/
-
-    [Header("Gravity Settings")]
-    [SerializeField] private float groundedGravityScale = 0f;
-    [SerializeField] private float airGravityScale = 1f;
+    private bool jumpHeld = false;
 
     [Header("Ground Check Settings")]
-    [SerializeField] private Transform groundCheck1;
-    [SerializeField] private Transform groundCheck2;
-    [SerializeField] private Transform groundCheck3;
-    [SerializeField] private float groundCheckRadius = 0.2f;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private Vector2 boxSize = new Vector2(1f, 0.1f);
+    [SerializeField] private float castDistance = 0.1f;
     private bool IsGrounded;
 
     [Header("Death Settings")]
@@ -41,16 +37,14 @@ public class PlayerMovementController : MonoBehaviour
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+
+        // We completely control vertical movement ourselves.
+        _rigidbody2D.gravityScale = 0f;
     }
+
     private void Start()
     {
         originalMovementSpeed = movementSpeed;
-    }
-    private void Update()
-    {
-        if (isDead) return;
-
-        HandleMovement();
     }
 
     private void FixedUpdate()
@@ -58,7 +52,14 @@ public class PlayerMovementController : MonoBehaviour
         if (isDead) return;
 
         CheckGround();
+        HandleVerticalMovement();
+        HandleMovement();
     }
+
+    // =========================================================
+    // MOVEMENT
+    // =========================================================
+
     public void HandleMovementInput(float input)
     {
         movementInput = input;
@@ -78,7 +79,6 @@ public class PlayerMovementController : MonoBehaviour
             _rigidbody2D.linearVelocity.y
         );
 
-        // Only change facing when there is a meaningful input
         if (movementDirection > 0 && !isFacingRight)
         {
             OnDirectionChanged?.Invoke();
@@ -91,81 +91,116 @@ public class PlayerMovementController : MonoBehaviour
         }
     }
 
+    // =========================================================
+    // JUMP
+    // =========================================================
+
     public void HandleJump()
     {
-        if (IsGrounded)
+        if (!IsGrounded)
+            return;
+
+        _rigidbody2D.linearVelocity = new Vector2(
+            _rigidbody2D.linearVelocity.x,
+            jumpSpeed
+        );
+
+        jumpHeld = true;
+    }
+
+    public void HandleJumpRelease()
+    {
+        jumpHeld = false;
+
+        if (_rigidbody2D.linearVelocity.y > 0f)
         {
-            _rigidbody2D.linearVelocity = new Vector2(_rigidbody2D.linearVelocity.x, jumpForce);
+            _rigidbody2D.linearVelocity = new Vector2(
+                _rigidbody2D.linearVelocity.x,
+                _rigidbody2D.linearVelocity.y * 0.35f
+            );
         }
     }
 
-    public void HandleDash()
+    private void HandleVerticalMovement()
     {
-        
-    }
-    private void HoldMovement(bool hold)
-    {
-        if (hold)
+        float velocityY = _rigidbody2D.linearVelocity.y;
+
+        // Grounded
+        if (IsGrounded)
         {
-            movementSpeed = 0;
+            if (velocityY < 0f)
+                velocityY = 0f;
+
+            _rigidbody2D.linearVelocity = new Vector2(
+                _rigidbody2D.linearVelocity.x,
+                velocityY
+            );
+
+            return;
         }
+
+        // Rising
+        if (velocityY > 0f)
+        {
+            float gravity = jumpHeld ? jumpGravity : jumpCutGravity;
+
+            velocityY -= gravity * Time.fixedDeltaTime;
+
+            // Don't accidentally start falling faster than our fall speed.
+            velocityY = Mathf.Max(velocityY, -fallSpeed);
+        }
+        // Falling
         else
         {
-            movementSpeed = originalMovementSpeed;
+            velocityY = -fallSpeed;
         }
+
+        _rigidbody2D.linearVelocity = new Vector2(
+            _rigidbody2D.linearVelocity.x,
+            velocityY
+        );
     }
-    public void HandleHoldMovement()
+
+    // =========================================================
+    // DASH
+    // =========================================================
+
+    public void HandleDash()
     {
-        HoldMovement(true);
+
     }
-    public void HandleReleaseMovement()
-    {
-        HoldMovement(false);
-    }
+
     public void StopMotion()
     {
         HandleMovementInput(0f);
     }
+
+    // =========================================================
+    // GROUND CHECK
+    // =========================================================
+
     private void CheckGround()
     {
-        IsGrounded = Physics2D.OverlapCircle(
-            groundCheck1.position,
-            groundCheckRadius,
-            groundLayer
-        ) || Physics2D.OverlapCircle(
-            groundCheck2.position,
-            groundCheckRadius,
-            groundLayer
-        ) || Physics2D.OverlapCircle(
-            groundCheck3.position,
-            groundCheckRadius,
+        IsGrounded = Physics2D.BoxCast(
+            transform.position,
+            boxSize,
+            0f,
+            -transform.up,
+            castDistance,
             groundLayer
         );
-
-
-        if (IsGrounded)
-        {
-            _rigidbody2D.gravityScale = groundedGravityScale;
-
-            if (_rigidbody2D.linearVelocity.y <= 0f)
-            {
-                _rigidbody2D.linearVelocity = new Vector2(
-                    _rigidbody2D.linearVelocity.x,
-                    0f
-                );
-            }
-        }
-        else
-        {
-            Debug.Log("Player is in the air");
-            _rigidbody2D.gravityScale = airGravityScale;
-        }
     }
+
+    // =========================================================
+    // DEATH
+    // =========================================================
+
     public void HandleDeath()
     {
         isDead = true;
-        _rigidbody2D.gravityScale = groundedGravityScale;
+
         _rigidbody2D.linearVelocity = Vector2.zero;
+
         StopMotion();
     }
 
@@ -175,20 +210,9 @@ public class PlayerMovementController : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (groundCheck1 == null || groundCheck2 == null || groundCheck3 == null)
-            return;
-
-        Gizmos.DrawWireSphere(
-            groundCheck1.position,
-            groundCheckRadius
-        );
-        Gizmos.DrawWireSphere(
-            groundCheck2.position,
-            groundCheckRadius
-        );
-        Gizmos.DrawWireSphere(
-            groundCheck3.position,
-            groundCheckRadius
+        Gizmos.DrawWireCube(
+            transform.position - transform.up * castDistance,
+            boxSize
         );
     }
 }

@@ -13,30 +13,20 @@ public class PlayerManager : MonoBehaviour
         _playerActionController = GetComponent<PlayerActionController>();
 
         _playerInputController.OnMove += _playerMovementController.HandleMovementInput;
-        _playerInputController.OnJump += _playerMovementController.HandleJump;
+        _playerInputController.OnJumpOn += _playerMovementController.HandleJump;
+        _playerInputController.OnJumpOff += _playerMovementController.HandleJumpRelease;
         _playerInputController.OnDash += _playerMovementController.HandleDash;
 
         _playerInputController.OnAttackPress += _playerActionController.HandleAttack;
-        _playerInputController.OnAttackHold += _playerActionController.HandleAttack;
-
-        _playerInputController.OnMoveHold += _playerMovementController.HandleHoldMovement;
-        _playerInputController.OnMoveRelease += _playerMovementController.HandleReleaseMovement;
-
-        _playerInputController.OnAim += _playerActionController.HandleAim;
     }
 
     private void OnDestroy()
     {
         _playerInputController.OnMove -= _playerMovementController.HandleMovementInput;
-        _playerInputController.OnJump -= _playerMovementController.HandleJump;
+        _playerInputController.OnJumpOn -= _playerMovementController.HandleJump;
+        _playerInputController.OnJumpOff -= _playerMovementController.HandleJumpRelease;
         _playerInputController.OnDash -= _playerMovementController.HandleDash;
 
         _playerInputController.OnAttackPress -= _playerActionController.HandleAttack;
-        _playerInputController.OnAttackHold -= _playerActionController.HandleAttack;
-
-        _playerInputController.OnMoveHold -= _playerMovementController.HandleHoldMovement;
-        _playerInputController.OnMoveRelease -= _playerMovementController.HandleReleaseMovement;
-
-        _playerInputController.OnAim -= _playerActionController.HandleAim;
     }
 }

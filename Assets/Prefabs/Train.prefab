@@ -29,8 +29,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2029977980693129815}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7664230059110079219
@@ -47,65 +46,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrainManager
   trainPrefab: {fileID: 0}
   wagonPrefabs: []
---- !u!1001 &4952250860410604857
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3578454367474197258}
-    m_Modifications:
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9183639817854207738, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-      propertyPath: m_Name
-      value: Locomotive
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
---- !u!4 &2029977980693129815 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6382167867587143534, guid: 42ba208e18d85cb48b646ec4aa546295, type: 3}
-  m_PrefabInstance: {fileID: 4952250860410604857}
-  m_PrefabAsset: {fileID: 0}
+  enemySpawners: []
+  spawnPadding: 5
