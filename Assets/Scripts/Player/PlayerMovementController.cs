@@ -181,14 +181,7 @@ public class PlayerMovementController : MonoBehaviour
 
     private void CheckGround()
     {
-        IsGrounded = Physics2D.BoxCast(
-            transform.position,
-            boxSize,
-            0f,
-            -transform.up,
-            castDistance,
-            groundLayer
-        );
+        IsGrounded = Physics2D.BoxCast(transform.position, boxSize, 0f, -transform.up, castDistance, groundLayer);
     }
 
     // =========================================================
@@ -210,9 +203,6 @@ public class PlayerMovementController : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.DrawWireCube(
-            transform.position - transform.up * castDistance,
-            boxSize
-        );
+        Gizmos.DrawWireCube(transform.position - transform.up * castDistance,boxSize);
     }
 }

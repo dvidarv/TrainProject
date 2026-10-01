@@ -178,7 +178,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   boxSize: {x: 1, y: 0.1}
-  castDistance: 0.9
+  castDistance: 0.96
   OnDirectionChanged:
     m_PersistentCalls:
       m_Calls:
