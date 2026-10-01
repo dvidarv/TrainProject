@@ -8,6 +8,7 @@ public class PlayerInputController : MonoBehaviour
     private GameInputActions _gameInputActions;
 
     public event Action<float> OnMove;
+    public event Action<float> OnAim;
 
     public event Action OnJumpOn;
     public event Action OnJumpOff;
@@ -27,6 +28,9 @@ public class PlayerInputController : MonoBehaviour
         _gameInputActions.Player.Move.performed += OnMovePerformed;
         _gameInputActions.Player.Move.canceled += OnMoveCanceled;
 
+        _gameInputActions.Player.Aim.performed += OnAimPerformed;
+        _gameInputActions.Player.Aim.canceled += OnAimCanceled;
+
         _gameInputActions.Player.Jump.performed += OnJumpPerformed;
         _gameInputActions.Player.Jump.canceled += OnJumpReleased;
 
@@ -36,6 +40,7 @@ public class PlayerInputController : MonoBehaviour
 
         _gameInputActions.Player.Enable();
     }
+
 
     private void OnDisable()
     {
@@ -66,6 +71,17 @@ public class PlayerInputController : MonoBehaviour
 
 
     //ACTION INPUTS
+    private void OnAimPerformed(InputAction.CallbackContext context)
+    {
+        OnAim?.Invoke(context.ReadValue<float>());
+    }
+
+    private void OnAimCanceled(InputAction.CallbackContext context)
+    {
+        OnAim?.Invoke(0f);
+    }
+
+
     private void OnJumpPerformed(InputAction.CallbackContext ctx)
     {
         OnJumpOn?.Invoke();
@@ -75,10 +91,12 @@ public class PlayerInputController : MonoBehaviour
         OnJumpOff?.Invoke();
     }
 
+
     private void OnDashPerformed(InputAction.CallbackContext ctx)
     {
         OnDash?.Invoke();
     }
+
 
     private void OnAttackPerformed(InputAction.CallbackContext ctx)
     {

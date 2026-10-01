@@ -197,7 +197,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 370353132}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ab47fd4cee0080478fa595fe3851738, type: 3}
   m_Name: 
@@ -1255,6 +1255,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 150876178324057758, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: fallSpeed
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 150876178324057758, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: jumpSpeed
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1087671602361284925, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: downAttackJumpForce
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 3103766747689865865, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
       propertyPath: m_Name
       value: Player

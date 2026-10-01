@@ -8,26 +8,44 @@ public class PlayerActionController : MonoBehaviour
     [SerializeField] private float attackDistance = 1f;
     [SerializeField] private int damage = 10;
     [SerializeField] private LayerMask enemyLayer;
+    [SerializeField] private const float AIM_DEADZONE = 0.3f;
+    [SerializeField] private float downAttackJumpForce = 5f;
+    private float aimDirection = 0f;
+    private Rigidbody2D _rigidbody2D;
 
     [Header("Attack Visual")]
     [SerializeField] private float visualDuration = 0.1f;
+    private void Awake()
+    {
+        _rigidbody2D = GetComponent<Rigidbody2D>();
+    }
     private void Start()
     {
         
     }
+
     public void HandleAttack()
     {
-        Vector2 direction = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
+        Vector2 direction;
+
+        if (aimDirection > AIM_DEADZONE)
+        {
+            direction = Vector2.up;
+        }
+        else if (aimDirection < -AIM_DEADZONE)
+        {
+            direction = Vector2.down;
+        }
+        else
+        {
+            direction = transform.localScale.x > 0
+                ? Vector2.right
+                : Vector2.left;
+        }
+
         Vector2 origin = (Vector2)transform.position + direction * attackDistance + boxOffset;
 
-        RaycastHit2D[] hits = Physics2D.BoxCastAll(
-            origin,
-            boxSize,
-            0f,
-            direction,
-            0f,
-            enemyLayer
-        );
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, boxSize, 0f, direction, 0f, enemyLayer);
 
         foreach (RaycastHit2D hit in hits)
         {
@@ -36,22 +54,38 @@ public class PlayerActionController : MonoBehaviour
             if (damageable != null)
             {
                 damageable.TryTakeDamage(damage);
+                if (direction == Vector2.down)
+                    DownAttackJump();
             }
         }
-        ShowAttackBox(origin);
+
+        ShowAttackBox(origin, direction);
     }
-    private void ShowAttackBox(Vector2 position)
+    public void HandleAim(float aimValue)
+    {
+        aimDirection = aimValue;
+    }
+    private void DownAttackJump()
+    {
+        _rigidbody2D.linearVelocity = new Vector2(_rigidbody2D.linearVelocity.x, downAttackJumpForce);
+    }
+    private void ShowAttackBox(Vector2 position, Vector2 direction)
     {
         GameObject visual = GameObject.CreatePrimitive(PrimitiveType.Quad);
 
         visual.transform.position = position;
+
         visual.transform.localScale = new Vector3(
             boxSize.x,
             boxSize.y,
             1f
         );
 
-        // Prevent the visual from interfering with gameplay
+        if (direction == Vector2.up || direction == Vector2.down)
+        {
+            visual.transform.Rotate(0f, 0f, 90f);
+        }
+
         Destroy(visual.GetComponent<Collider>());
 
         Destroy(visual, visualDuration);
