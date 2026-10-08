@@ -34,9 +34,13 @@ public class PlayerMovementController : MonoBehaviour
     [Header("Unity Events")]
     public UnityEvent OnDirectionChanged;
 
+    [Header("Animations")]
+    private PlayerAnimatorController _playerAnimatorController;
+
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        _playerAnimatorController = GetComponent<PlayerAnimatorController>();
 
         // We completely control vertical movement ourselves.
         _rigidbody2D.gravityScale = 0f;
@@ -63,6 +67,7 @@ public class PlayerMovementController : MonoBehaviour
     public void HandleMovementInput(float input)
     {
         movementInput = input;
+        _playerAnimatorController.SetAnimatorBool("IsRunning", Mathf.Abs(movementInput) > movementDeathZone);
     }
 
     public void HandleMovement()
@@ -182,6 +187,7 @@ public class PlayerMovementController : MonoBehaviour
     private void CheckGround()
     {
         IsGrounded = Physics2D.BoxCast(transform.position, boxSize, 0f, -transform.up, castDistance, groundLayer);
+        _playerAnimatorController.SetAnimatorBool("IsJumping", !IsGrounded);
     }
 
     // =========================================================
