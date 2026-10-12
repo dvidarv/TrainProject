@@ -12,12 +12,14 @@ public class PlayerActionController : MonoBehaviour
     [SerializeField] private float downAttackJumpForce = 5f;
     private float aimDirection = 0f;
     private Rigidbody2D _rigidbody2D;
+    private PlayerAnimatorController _playerAnimatorController;
 
     [Header("Attack Visual")]
     [SerializeField] private float visualDuration = 0.1f;
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        _playerAnimatorController = GetComponent<PlayerAnimatorController>();
     }
     private void Start()
     {
@@ -45,6 +47,18 @@ public class PlayerActionController : MonoBehaviour
 
         Vector2 origin = (Vector2)transform.position + direction * attackDistance + boxOffset;
 
+        if (direction == Vector2.left || direction == Vector2.right || direction == Vector2.zero)
+        {
+            _playerAnimatorController.SetAnimatorTrigger("Attack");
+        }
+        else if (direction == Vector2.up)
+        {
+            _playerAnimatorController.SetAnimatorTrigger("AttackAbove");
+        }
+        else if (direction == Vector2.down)
+        {
+            _playerAnimatorController.SetAnimatorTrigger("AttackBelow");
+        }
         RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, boxSize, 0f, direction, 0f, enemyLayer);
 
         foreach (RaycastHit2D hit in hits)
@@ -59,7 +73,7 @@ public class PlayerActionController : MonoBehaviour
             }
         }
 
-        ShowAttackBox(origin, direction);
+        //ShowAttackBox(origin, direction);
     }
     public void HandleAim(float aimValue)
     {
