@@ -6,6 +6,8 @@ public class PlayerActionController : MonoBehaviour
     [SerializeField] private Vector2 boxSize = new Vector2(1.5f, 1f);
     [SerializeField] private Vector2 boxOffset = new Vector2(0f, 0f);
     [SerializeField] private float attackDistance = 1f;
+    [SerializeField] private float attackCooldown = 0.5f;
+    private float attackTimer = 0f;
     [SerializeField] private int damage = 10;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private const float AIM_DEADZONE = 0.3f;
@@ -23,11 +25,22 @@ public class PlayerActionController : MonoBehaviour
     }
     private void Start()
     {
-        
+        attackTimer = attackCooldown;
+    }
+    private void Update()
+    {
+        attackTimer += Time.deltaTime;
     }
 
     public void HandleAttack()
     {
+        if (attackTimer < attackCooldown)
+        {
+            return;
+        }
+        
+        attackTimer = 0f;
+
         Vector2 direction;
 
         if (aimDirection > AIM_DEADZONE)

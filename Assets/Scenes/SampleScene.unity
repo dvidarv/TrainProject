@@ -1028,6 +1028,51 @@ MonoBehaviour:
   parallaxEffectMultiplier: {x: 0.1, y: 0}
   scrollSpeed: 20
   spriteRenderer: {fileID: 432475040}
+--- !u!1 &1385236547
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1385236549}
+  - component: {fileID: 1385236548}
+  m_Layer: 0
+  m_Name: ManagerScripts
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1385236548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385236547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f10f597997a714482a8e689c2f9a45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitStop
+  defaultDuration: 0.2
+--- !u!4 &1385236549
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385236547}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1413759383
 GameObject:
   m_ObjectHideFlags: 0
@@ -1267,6 +1312,14 @@ PrefabInstance:
       propertyPath: downAttackJumpForce
       value: 22
       objectReference: {fileID: 0}
+    - target: {fileID: 2706009323404110020, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: knockbackForce
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706009323404110020, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
+      propertyPath: knockbackDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3103766747689865865, guid: 6986d826f97f4be4da71a8b38129848c, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1485,3 +1538,4 @@ SceneRoots:
   - {fileID: 706787944}
   - {fileID: 1093013371}
   - {fileID: 608992186}
+  - {fileID: 1385236549}

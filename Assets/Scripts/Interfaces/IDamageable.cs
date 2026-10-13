@@ -6,5 +6,5 @@ public interface IDamageable
     bool IsDestroyed { get; set; }
     void TryTakeDamage(int damage);
     void TryHeal(int healAmount);
-    void GetDestroyed();
+    void TryGetDestroyed();
 }

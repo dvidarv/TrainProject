@@ -7,7 +7,6 @@ public class Base_Health : MonoBehaviour, IDamageable
     [SerializeField] private int maxHealth = 5;
     private int currentHealth;
 
-
     [Header("Bool Settings")]
     private bool canTakeDamage;
     private bool isDestroyed;
@@ -19,6 +18,10 @@ public class Base_Health : MonoBehaviour, IDamageable
     public UnityEvent OnDestroyed;
     public UnityEvent OnHealed;
 
+    protected virtual void Awake()
+    {
+        
+    }
     protected virtual void Start()
     {
         currentHealth = maxHealth;
@@ -39,10 +42,17 @@ public class Base_Health : MonoBehaviour, IDamageable
         if (currentHealth <= 0)
         {
             currentHealth = 0;
+            TryGetDestroyed();
+        }
+    }
+    public virtual void TryGetDestroyed()
+    {
+        if (!IsDestroyed)
+        {
             GetDestroyed();
         }
     }
-    public virtual void GetDestroyed()
+    protected virtual void GetDestroyed()
     {
         IsDestroyed = true;
         OnDestroyed?.Invoke();
@@ -83,6 +93,6 @@ public class Base_Health : MonoBehaviour, IDamageable
     [ContextMenu("Debug Get Destroyed")]
     private void DebugGetDestroyed()
     {
-        GetDestroyed();
+        TryGetDestroyed();
     }
 }
