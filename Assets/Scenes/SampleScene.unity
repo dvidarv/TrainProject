@@ -149,11 +149,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefabs:
-  - {fileID: 4539202248874808284, guid: 83848d049d426044f96c310d58bf5f5e, type: 3}
+  - {fileID: 5185363181566145908, guid: 8c976187322949e4e9f882a8fa605c4b, type: 3}
   spawnAmount: 6
   spawnWidth: 25
-  spawnHeight: 1
-  minimumDistance: 2
+  spawnHeight: 0.1
+  minimumDistance: 3
   maxAttempts: 20
   vehicleLayerMask:
     serializedVersion: 2
@@ -167,7 +167,7 @@ Transform:
   m_GameObject: {fileID: 92911701}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: -11, z: -2.5}
+  m_LocalPosition: {x: -5, y: -9.5, z: -2.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

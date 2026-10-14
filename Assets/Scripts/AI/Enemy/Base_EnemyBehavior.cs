@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum EnemyState
 {
-    PreCombat,
+    Approaching,
     Combat,
     Dead
 }
@@ -11,12 +11,25 @@ public enum EnemyState
 public class Base_EnemyBehavior : MonoBehaviour
 {
     [Header("Enemy State")]
-    [SerializeField] protected EnemyState initialState = EnemyState.PreCombat;
+    protected EnemyState initialState = EnemyState.Approaching;
     protected EnemyState currentState;
 
-    [Header("Weapon Settings")]
-    [SerializeField] protected Transform weaponPoint;
-    [SerializeField] protected Weapon weapon;
+    [Header("Player Detection")]
+    [SerializeField] protected float detectionRange = 5f;
+    [SerializeField] protected LayerMask playerLayer;
+    protected GameObject target;
+
+    [Header("Approaching State Settings")]
+    [SerializeField] protected Vector3 localTargetPosition;
+    protected Vector3 worldTargetPosition;
+    [SerializeField] protected float approachMoveSpeed = 2f;
+
+    [Header("Combat State Settings")]
+    [SerializeField] protected float combatMoveSpeed = 2f;
+    [SerializeField] protected float attackRange = 2f;
+    [SerializeField] protected float attackCooldown = 2f;
+    [SerializeField] protected int attackDamage = 1;
+    protected float attackTimer;
 
     [Header("Ground Check Settings")]
     [SerializeField] protected Transform groundCheck1;
@@ -30,31 +43,25 @@ public class Base_EnemyBehavior : MonoBehaviour
     [SerializeField] protected float groundedGravityScale = 0f;
     [SerializeField] protected float airGravityScale = 1f;
     [SerializeField] protected float enableGravityDelay = 0.5f;
-    protected Rigidbody2D _rigidbody2D;
-
     [SerializeField] protected float jumpForce = 2f;
+
+    protected Rigidbody2D _rigidbody2D;
 
     protected virtual void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _rigidbody2D.gravityScale = groundedGravityScale;
-        if (weaponPoint != null && weapon != null)
-        {
-            weapon = Instantiate(weapon, weaponPoint.position, weaponPoint.rotation, weaponPoint);
-        }
     }
     protected virtual void Start()
     {
+        worldTargetPosition = transform.position + localTargetPosition;
         GlobalObjectManager.Instance.RegisterEnemy(this);
         ChangeState(initialState);
     }
 
-    protected void FireWeapon()
+    protected virtual void PerformAttack()
     {
-        if (weapon != null)
-        {
-            weapon.Shoot();
-        }
+        StopFollowingTarget();
     }
 
     private void ChangeState(EnemyState state)
@@ -72,8 +79,8 @@ public class Base_EnemyBehavior : MonoBehaviour
     {
         switch (currentState)
         {
-            case EnemyState.PreCombat:
-                HandlePreCombat();
+            case EnemyState.Approaching:
+                HandleApproaching();
                 break;
             case EnemyState.Combat:
                 HandleCombat();
@@ -89,7 +96,7 @@ public class Base_EnemyBehavior : MonoBehaviour
     {
         switch (currentState)
         {
-            case EnemyState.PreCombat:
+            case EnemyState.Approaching:
                 OnPreCombatStateEnter();
                 break;
             case EnemyState.Combat:
@@ -104,7 +111,7 @@ public class Base_EnemyBehavior : MonoBehaviour
     {
         switch (currentState)
         {
-            case EnemyState.PreCombat:
+            case EnemyState.Approaching:
                 OnPreCombatStateExit();
                 break;
             case EnemyState.Combat:
@@ -118,9 +125,13 @@ public class Base_EnemyBehavior : MonoBehaviour
 
 
     // Handle state-specific behavior (UPDATE)
-    protected virtual void HandlePreCombat()
+    protected virtual void HandleApproaching()
     {
-        // Handle pre-combat behavior
+        transform.position = Vector3.MoveTowards(transform.position, worldTargetPosition, approachMoveSpeed * Time.deltaTime);
+        if (transform.position == worldTargetPosition && currentState == EnemyState.Approaching)
+        {
+            ChangeState(EnemyState.Combat);
+        }
     }
 
     protected virtual void HandleCombat()
@@ -162,20 +173,6 @@ public class Base_EnemyBehavior : MonoBehaviour
         // Handle exiting dead state
     }
 
-    public void StartCombat()
-    {
-        ChangeState(EnemyState.Combat);
-    }
-
-    protected void AimWeaponAt(Vector2 targetPosition)
-    {
-        if (weapon != null && weaponPoint != null)
-        {
-            Vector2 direction = (targetPosition - (Vector2)weaponPoint.position).normalized;
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            weaponPoint.rotation = Quaternion.Euler(0f, 0f, angle);
-        }
-    }
     protected void CheckGround()
     {
         IsGrounded = Physics2D.OverlapCircle(
@@ -192,7 +189,6 @@ public class Base_EnemyBehavior : MonoBehaviour
             groundLayer
         );
 
-        Debug.Log($"IsGrounded: {IsGrounded}");
 
         if (IsGrounded)
         {
@@ -211,10 +207,50 @@ public class Base_EnemyBehavior : MonoBehaviour
             _rigidbody2D.gravityScale = airGravityScale;
         }
     }
+    protected virtual void CheckForTarget()
+    {
+        Collider2D player = Physics2D.OverlapCircle(
+            transform.position,
+            detectionRange,
+            playerLayer
+        );
+        if (player != null)
+        {
+            target = player.gameObject;
+        }
+    }
+    protected virtual void CheckIfTargetIsInAttackRange()
+    {
+        if (target != null)
+        {
+            float distanceToTarget = Vector2.Distance(transform.position, target.transform.position);
+            if (distanceToTarget > attackRange)
+            {
+                FollowTarget();
+            }
+            else
+            {
+                StopFollowingTarget();
+                if (attackTimer >= attackCooldown)
+                    PerformAttack();
+            }
+        }
+    }
+    protected virtual void FollowTarget()
+    {
+        if (target != null)
+        {
+            Vector2 direction = (target.transform.position - transform.position).normalized;
+            _rigidbody2D.linearVelocity = new Vector2(direction.x * combatMoveSpeed, _rigidbody2D.linearVelocity.y);
+        }
+    }
+    protected virtual void StopFollowingTarget()
+    {
+        _rigidbody2D.linearVelocity = new Vector2(0f, _rigidbody2D.linearVelocity.y);
+    }
 
     protected void Jump()
     {
-        Debug.Log("Jumping");
         _rigidbody2D.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
     }
     protected IEnumerator JumpToCombatCoroutine()
@@ -227,7 +263,10 @@ public class Base_EnemyBehavior : MonoBehaviour
     // Debugging
     protected virtual void OnDrawGizmosSelected()
     {
-
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
     }
     public virtual void HandleDeath()
     {

@@ -17,7 +17,7 @@ public class Bullet : MonoBehaviour
         rb.linearVelocity = direction.normalized * bulletSpeed;
         targetLayer = target;
 
-        Destroy(gameObject, 3f);
+        Destroy(gameObject, 5f);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

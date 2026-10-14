@@ -234,9 +234,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9708e6197df2d3541b9774eb55423544, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shooter
-  initialState: 0
-  weaponPoint: {fileID: 6856760492801732250}
-  weapon: {fileID: 1691400761522700322, guid: 4f93acda7b4bc874f8df94f58b877185, type: 3}
+  detectionRange: 15
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  localTargetPosition: {x: 3, y: 9, z: 0}
+  approachMoveSpeed: 3
+  combatMoveSpeed: 2
+  attackRange: 10
+  attackCooldown: 3
+  attackDamage: 1
   groundCheck1: {fileID: 713873716546202514}
   groundCheck2: {fileID: 6567669890228833098}
   groundCheck3: {fileID: 8627519532879564919}
@@ -248,10 +255,10 @@ MonoBehaviour:
   airGravityScale: 2
   enableGravityDelay: 0.1
   jumpForce: 16
-  detectionRange: 20
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 128
+  projectilePrefab: {fileID: 7686046261527806131, guid: bc362c89b98847b4eaccfea45d271ff3, type: 3}
+  projectileSpeed: 10
+  projectileDamage: 1
+  projectileSpawnPoint: {fileID: 6856760492801732250}
 --- !u!114 &-1268564171795708498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -384,7 +391,7 @@ Transform:
   m_GameObject: {fileID: 7523450155062805693}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

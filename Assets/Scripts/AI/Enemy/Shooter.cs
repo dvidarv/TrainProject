@@ -2,19 +2,15 @@ using UnityEngine;
 
 public class Shooter : Base_EnemyBehavior
 {
-    [Header("Detection")]
-    [SerializeField] private float detectionRange = 5f;
-    [SerializeField] private LayerMask playerLayer;
-
-    [Header("Shooting")]
-    private float shootCooldown;
-
-    private float shootTimer;
+    [Header("Projectile Settings")]
+    [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] private float projectileSpeed = 10f;
+    [SerializeField] private int projectileDamage = 1;
+    [SerializeField] private Transform projectileSpawnPoint;
     protected override void Start()
     {
         base.Start();
-        shootCooldown = weapon.weaponData.rateOfFire;
-        shootTimer = 0f;
+        attackTimer = 0f;
     }
     protected override void HandleCombat()
     {
@@ -22,21 +18,27 @@ public class Shooter : Base_EnemyBehavior
         
         CheckGround();
 
-        shootTimer -= Time.deltaTime;
+        attackTimer += Time.deltaTime;
 
-        Collider2D player = Physics2D.OverlapCircle(
-            transform.position,
-            detectionRange,
-            playerLayer
-        );
-
-        if (player != null && shootTimer <= 0f)
-        {
-            AimWeaponAt(player.transform.position);
-            FireWeapon();
-            shootTimer = shootCooldown;
-        }
+        if (target == null)
+            CheckForTarget();
+        if(target != null)
+            CheckIfTargetIsInAttackRange();
     }
+
+    protected override void PerformAttack()
+    {
+        base.PerformAttack();
+
+        Vector2 direction = (target.transform.position + Vector3.up - projectileSpawnPoint.position).normalized;
+
+        Bullet bullet = Instantiate(projectilePrefab, projectileSpawnPoint.position, Quaternion.identity).GetComponent<Bullet>();
+
+        bullet.InitBullet(projectileDamage, direction, projectileSpeed, playerLayer);
+
+        attackTimer = 0f;
+    }
+
     protected override void OnCombatStateEnter()
     {
         base.OnCombatStateEnter();
@@ -45,23 +47,5 @@ public class Shooter : Base_EnemyBehavior
     protected override void OnDrawGizmosSelected()
     {
         base.OnDrawGizmosSelected();
-        
-        Gizmos.DrawWireSphere(transform.position, detectionRange);
-        
-        if (groundCheck1 == null || groundCheck2 == null || groundCheck3 == null)
-            return;
-
-        Gizmos.DrawWireSphere(
-            groundCheck1.position,
-            groundCheckRadius
-        );
-        Gizmos.DrawWireSphere(
-            groundCheck2.position,
-            groundCheckRadius
-        );
-        Gizmos.DrawWireSphere(
-            groundCheck3.position,
-            groundCheckRadius
-        );
     }
 }
