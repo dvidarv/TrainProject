@@ -126,6 +126,7 @@ public class PlayerMovementController : MonoBehaviour
         }
     }
 
+
     private void HandleVerticalMovement()
     {
         float velocityY = _rigidbody2D.linearVelocity.y;
@@ -144,27 +145,23 @@ public class PlayerMovementController : MonoBehaviour
             return;
         }
 
-        // Rising
-        if (velocityY > 0f)
-        {
-            float gravity = jumpHeld ? jumpGravity : jumpCutGravity;
+        // Rising: gravity slows the jump.
+        // Falling: gravity accelerates the descent.
+        float gravity = velocityY > 0f && jumpHeld
+            ? jumpGravity
+            : jumpCutGravity;
 
-            velocityY -= gravity * Time.fixedDeltaTime;
+        velocityY -= gravity * Time.fixedDeltaTime;
 
-            // Don't accidentally start falling faster than our fall speed.
-            velocityY = Mathf.Max(velocityY, -fallSpeed);
-        }
-        // Falling
-        else
-        {
-            velocityY = -fallSpeed;
-        }
+        // Clamp only the maximum falling speed.
+        velocityY = Mathf.Max(velocityY, -fallSpeed);
 
         _rigidbody2D.linearVelocity = new Vector2(
             _rigidbody2D.linearVelocity.x,
             velocityY
         );
     }
+
 
     // =========================================================
     // DASH

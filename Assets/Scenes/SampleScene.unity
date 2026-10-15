@@ -204,7 +204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
   enemySpawners:
   - {fileID: 92911702}
-  firstWaveDelay: 5
+  firstWaveDelay: 1
   waveInterval: 10
   totalWaves: 5
 --- !u!4 &370353134

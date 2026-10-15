@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public enum EnemyState
 {
@@ -8,6 +9,7 @@ public enum EnemyState
     Dead
 }
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(ObjectFlip))]
 public class Base_EnemyBehavior : MonoBehaviour
 {
     [Header("Enemy State")]
@@ -39,18 +41,25 @@ public class Base_EnemyBehavior : MonoBehaviour
     [SerializeField] protected LayerMask groundLayer;
     protected bool IsGrounded;
 
+
     [Header("Gravity Settings")]
     [SerializeField] protected float groundedGravityScale = 0f;
     [SerializeField] protected float airGravityScale = 1f;
     [SerializeField] protected float enableGravityDelay = 0.5f;
     [SerializeField] protected float jumpForce = 2f;
 
+    [Header("Unity Events Settings")]
+    public UnityEvent OnEnemyJumpedToCombat;
+
     protected Rigidbody2D _rigidbody2D;
+    protected ObjectFlip _objectFlip;
+    protected bool isFacingRight = true;
 
     protected virtual void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _rigidbody2D.gravityScale = groundedGravityScale;
+        _objectFlip = GetComponent<ObjectFlip>();
     }
     protected virtual void Start()
     {
@@ -77,6 +86,7 @@ public class Base_EnemyBehavior : MonoBehaviour
 
     private void Update()
     {
+        HandleLookDirection();
         switch (currentState)
         {
             case EnemyState.Approaching:
@@ -173,6 +183,35 @@ public class Base_EnemyBehavior : MonoBehaviour
         // Handle exiting dead state
     }
 
+    protected virtual void HandleLookDirection()
+    {
+        if(target != null)
+        {
+            if(target.transform.position.x > transform.position.x && !isFacingRight)
+            {
+                isFacingRight = true;
+                _objectFlip.FlipObject();
+            }
+            else if(target.transform.position.x < transform.position.x && isFacingRight)
+            {
+                isFacingRight = false;
+                _objectFlip.FlipObject();
+            }
+        }
+        else
+        {
+            if(_rigidbody2D.linearVelocity.x > 0f && !isFacingRight)
+            {
+                isFacingRight = true;
+                _objectFlip.FlipObject();
+            }
+            else if(_rigidbody2D.linearVelocity.x < 0f && isFacingRight)
+            {
+                isFacingRight = false;
+                _objectFlip.FlipObject();
+            }
+        }
+    }
     protected void CheckGround()
     {
         IsGrounded = Physics2D.OverlapCircle(
@@ -258,6 +297,7 @@ public class Base_EnemyBehavior : MonoBehaviour
         Jump();
         yield return new WaitForSeconds(enableGravityDelay);
         _rigidbody2D.gravityScale = airGravityScale;
+        OnEnemyJumpedToCombat?.Invoke();
     }
 
     // Debugging
@@ -267,6 +307,10 @@ public class Base_EnemyBehavior : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, detectionRange);
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, attackRange);
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(groundCheck1.position, groundCheckRadius);
+        Gizmos.DrawWireSphere(groundCheck2.position, groundCheckRadius);
+        Gizmos.DrawWireSphere(groundCheck3.position, groundCheckRadius);
     }
     public virtual void HandleDeath()
     {
