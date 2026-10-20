@@ -81,7 +81,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -122,10 +122,10 @@ TextureImporter:
       name: TrainWagons_0
       rect:
         serializedVersion: 2
-        x: 16
-        y: 480
-        width: 22
-        height: 22
+        x: 17
+        y: 481
+        width: 20
+        height: 20
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -166,7 +166,7 @@ TextureImporter:
       name: TrainWagons_2
       rect:
         serializedVersion: 2
-        x: 337
+        x: 316
         y: 393
         width: 190
         height: 98
@@ -180,6 +180,50 @@ TextureImporter:
       bones: []
       spriteID: 4b8b5a2798e9191a0800000000000000
       internalID: -6804483248808937292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainWagons_3
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 455
+        width: 200
+        height: 37
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76de557f238af6d499951c71443f6ca7
+      internalID: 159868344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainWagons_4
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 431
+        width: 232
+        height: 7
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a81e68c055c02224da09343f0274c666
+      internalID: 620000942
       vertices: []
       indices: 
       edges: []
@@ -201,6 +245,8 @@ TextureImporter:
       TrainWagons_0: -7354009994054871102
       TrainWagons_1: 8893107976390547498
       TrainWagons_2: -6804483248808937292
+      TrainWagons_3: 159868344
+      TrainWagons_4: 620000942
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

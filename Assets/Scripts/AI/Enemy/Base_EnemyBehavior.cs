@@ -6,10 +6,12 @@ public enum EnemyState
 {
     Approaching,
     Combat,
+    Attacking,
     Dead
 }
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(ObjectFlip))]
+[RequireComponent(typeof(EnemyAnimationController))]
 public class Base_EnemyBehavior : MonoBehaviour
 {
     [Header("Enemy State")]
@@ -31,6 +33,8 @@ public class Base_EnemyBehavior : MonoBehaviour
     [SerializeField] protected float attackRange = 2f;
     [SerializeField] protected float attackCooldown = 2f;
     [SerializeField] protected int attackDamage = 1;
+    [SerializeField] protected bool onCombatStateEnterJumpToCombatDoOnce = true;
+    protected bool jumpedToCombat = false;
     protected float attackTimer;
 
     [Header("Ground Check Settings")]
@@ -48,6 +52,12 @@ public class Base_EnemyBehavior : MonoBehaviour
     [SerializeField] protected float enableGravityDelay = 0.5f;
     [SerializeField] protected float jumpForce = 2f;
 
+    [Header("Collision Settings")]
+    protected Collider2D enemyCollider;
+
+    [Header("Animation Settings")]
+    protected EnemyAnimationController _enemyAnimationController;
+
     [Header("Unity Events Settings")]
     public UnityEvent OnEnemyJumpedToCombat;
 
@@ -58,6 +68,8 @@ public class Base_EnemyBehavior : MonoBehaviour
     protected virtual void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        enemyCollider = GetComponent<Collider2D>();
+        _enemyAnimationController = GetComponent<EnemyAnimationController>();
         _rigidbody2D.gravityScale = groundedGravityScale;
         _objectFlip = GetComponent<ObjectFlip>();
     }
@@ -70,7 +82,12 @@ public class Base_EnemyBehavior : MonoBehaviour
 
     protected virtual void PerformAttack()
     {
-        StopFollowingTarget();
+        ChangeState(EnemyState.Attacking);
+    }
+    public virtual void FinishAttack()
+    {
+        attackTimer = 0f;
+        ChangeState(EnemyState.Combat);
     }
 
     private void ChangeState(EnemyState state)
@@ -95,6 +112,9 @@ public class Base_EnemyBehavior : MonoBehaviour
             case EnemyState.Combat:
                 HandleCombat();
                 break;
+            case EnemyState.Attacking:
+                HandleAttacking();
+                break;
             case EnemyState.Dead:
                 HandleDead();
                 break;
@@ -107,10 +127,13 @@ public class Base_EnemyBehavior : MonoBehaviour
         switch (currentState)
         {
             case EnemyState.Approaching:
-                OnPreCombatStateEnter();
+                OnApproachingStateEnter();
                 break;
             case EnemyState.Combat:
                 OnCombatStateEnter();
+                break;
+            case EnemyState.Attacking:
+                OnAttackingStateEnter();
                 break;
             case EnemyState.Dead:
                 OnDeadStateEnter();
@@ -122,10 +145,13 @@ public class Base_EnemyBehavior : MonoBehaviour
         switch (currentState)
         {
             case EnemyState.Approaching:
-                OnPreCombatStateExit();
+                OnApproachingStateExit();
                 break;
             case EnemyState.Combat:
                 OnCombatStateExit();
+                break;
+            case EnemyState.Attacking:
+                OnAttackingStateExit();
                 break;
             case EnemyState.Dead:
                 OnDeadStateExit();
@@ -148,6 +174,10 @@ public class Base_EnemyBehavior : MonoBehaviour
     {
         // Handle combat behavior
     }
+    protected virtual void HandleAttacking()
+    {
+        // Handle attacking behavior
+    }
 
     protected virtual void HandleDead()
     {
@@ -157,11 +187,11 @@ public class Base_EnemyBehavior : MonoBehaviour
 
 
     // State transition methods (ENTER and EXIT)
-    protected virtual void OnPreCombatStateEnter()
+    protected virtual void OnApproachingStateEnter()
     {
         // Handle entering pre-combat state
     }
-    protected virtual void OnPreCombatStateExit()
+    protected virtual void OnApproachingStateExit()
     {
         // Handle exiting pre-combat state
     }
@@ -172,6 +202,14 @@ public class Base_EnemyBehavior : MonoBehaviour
     protected virtual void OnCombatStateExit()
     {
         // Handle exiting combat state
+    }
+    protected virtual void OnAttackingStateEnter()
+    {
+        // Handle entering attacking state
+    }
+    protected virtual void OnAttackingStateExit()
+    {
+        // Handle exiting attacking state
     }
     protected virtual void OnDeadStateEnter()
     {
@@ -292,12 +330,21 @@ public class Base_EnemyBehavior : MonoBehaviour
     {
         _rigidbody2D.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
     }
+    protected void ColliderSetToTrigger(bool isTrigger)
+    {
+        if (enemyCollider != null)
+        {
+            enemyCollider.isTrigger = isTrigger;
+        }
+    }
     protected IEnumerator JumpToCombatCoroutine()
     {
         Jump();
         yield return new WaitForSeconds(enableGravityDelay);
         _rigidbody2D.gravityScale = airGravityScale;
         OnEnemyJumpedToCombat?.Invoke();
+        yield return new WaitForSeconds(enableGravityDelay * 5);
+        ColliderSetToTrigger(false);
     }
 
     // Debugging

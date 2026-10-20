@@ -11,6 +11,8 @@ public class HitStop : MonoBehaviour
 
     private Coroutine hitStopCoroutine;
     private float previousTimeScale = 1f;
+    private float stopEndTime;
+    private bool isStopping;
 
     private void Awake()
     {
@@ -28,21 +30,42 @@ public class HitStop : MonoBehaviour
         if (duration < 0f)
             duration = defaultDuration;
 
-        if (hitStopCoroutine != null)
-            StopCoroutine(hitStopCoroutine);
+        // Don't interfere with a game that is already paused.
+        if (!isStopping && Time.timeScale <= 0f)
+            return;
 
-        hitStopCoroutine = StartCoroutine(DoHitStop(duration));
+        // Extend the current hit stop instead of restarting it.
+        stopEndTime = Mathf.Max(
+            stopEndTime,
+            Time.realtimeSinceStartup + duration
+        );
+
+        if (isStopping)
+            return;
+
+        previousTimeScale = Time.timeScale;
+        isStopping = true;
+
+        Time.timeScale = 0f;
+        hitStopCoroutine = StartCoroutine(DoHitStop());
     }
 
-    private IEnumerator DoHitStop(float duration)
+    private IEnumerator DoHitStop()
     {
-        previousTimeScale = Time.timeScale;
-        Time.timeScale = 0f;
+        while (Time.realtimeSinceStartup < stopEndTime)
+            yield return null;
 
-        // Use unscaled time so the freeze can end.
-        yield return new WaitForSecondsRealtime(duration);
+        RestoreTimeScale();
+    }
+
+    private void RestoreTimeScale()
+    {
+        if (!isStopping)
+            return;
 
         Time.timeScale = previousTimeScale;
+
+        isStopping = false;
         hitStopCoroutine = null;
     }
 
@@ -54,6 +77,6 @@ public class HitStop : MonoBehaviour
             hitStopCoroutine = null;
         }
 
-        Time.timeScale = previousTimeScale;
+        RestoreTimeScale();
     }
 }
