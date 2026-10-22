@@ -9,6 +9,7 @@ public class Rail : MonoBehaviour
         {
             IDamageable damageable = collision.GetComponent<IDamageable>();
             damageable?.TryTakeDamage(500);
+            //MakeObjectChild(collision.gameObject);
         }
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -17,6 +18,12 @@ public class Rail : MonoBehaviour
         {
             IDamageable damageable = collision.collider.GetComponent<IDamageable>();
             damageable?.TryTakeDamage(500);
+            //MakeObjectChild(collision.collider.gameObject);
         }
+    }
+
+    private void MakeObjectChild(GameObject gameObject)
+    {
+        gameObject.transform.SetParent(transform);
     }
 }
