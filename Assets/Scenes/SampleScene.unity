@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 92911703}
   - component: {fileID: 92911702}
   m_Layer: 0
-  m_Name: EnemySpawner
+  m_Name: ChargerEnemySpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -149,8 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefabs:
-  - {fileID: 5185363181566145908, guid: 8c976187322949e4e9f882a8fa605c4b, type: 3}
-  spawnAmount: 6
+  - {fileID: 5185363181566145908, guid: 51101bb31239f3543965669ac8791578, type: 3}
+  spawnAmount: 2
   spawnWidth: 25
   spawnHeight: 0.1
   minimumDistance: 3
@@ -204,6 +204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
   enemySpawners:
   - {fileID: 92911702}
+  - {fileID: 1767557331}
   firstWaveDelay: 1
   waveInterval: 10
   totalWaves: 5
@@ -1365,6 +1366,60 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1093013371}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1767557330
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1767557332}
+  - component: {fileID: 1767557331}
+  m_Layer: 0
+  m_Name: ShooterEnemySpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1767557331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767557330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc77e3d3286b0854584a91bbf2b55b03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  enemyPrefabs:
+  - {fileID: 5185363181566145908, guid: 8c976187322949e4e9f882a8fa605c4b, type: 3}
+  spawnAmount: 3
+  spawnWidth: 25
+  spawnHeight: 0.1
+  minimumDistance: 3
+  maxAttempts: 20
+  vehicleLayerMask:
+    serializedVersion: 2
+    m_Bits: 1024
+--- !u!4 &1767557332
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767557330}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5, y: -9.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2073936546
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1595,6 +1650,7 @@ SceneRoots:
   - {fileID: 645517747}
   - {fileID: 1548649218763108470}
   - {fileID: 92911703}
+  - {fileID: 1767557332}
   - {fileID: 370353134}
   - {fileID: 706787944}
   - {fileID: 1093013371}

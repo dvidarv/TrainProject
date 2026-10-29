@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemyScreenShakeProfile
   m_EditorClassIdentifier: Assembly-CSharp::ScreenShakeProfile
   impactTime: 0.1
-  impactForce: 0.5
+  impactForce: 0.2
   defaultVelocity: {x: 1, y: 1, z: 0}
   impulseCurve:
     serializedVersion: 2

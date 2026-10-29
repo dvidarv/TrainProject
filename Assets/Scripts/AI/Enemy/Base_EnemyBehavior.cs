@@ -37,6 +37,9 @@ public class Base_EnemyBehavior : MonoBehaviour
     protected bool jumpedToCombat = false;
     protected float attackTimer;
 
+    [Header("Attack Settings")]
+    [SerializeField] protected Hitbox[] hitBoxes;
+
     [Header("Ground Check Settings")]
     [SerializeField] protected Transform groundCheck1;
     [SerializeField] protected Transform groundCheck2;
@@ -77,7 +80,16 @@ public class Base_EnemyBehavior : MonoBehaviour
     {
         worldTargetPosition = transform.position + localTargetPosition;
         GlobalObjectManager.Instance.RegisterEnemy(this);
+        InitHitboxes();
         ChangeState(initialState);
+    }
+    private void InitHitboxes()
+    {
+        foreach (var hitbox in hitBoxes)
+        {
+            hitbox.SetDamage(attackDamage);
+            hitbox.SetDamageableLayer(playerLayer);
+        }
     }
 
     protected virtual void PerformAttack()
@@ -103,7 +115,6 @@ public class Base_EnemyBehavior : MonoBehaviour
 
     private void Update()
     {
-        HandleLookDirection();
         switch (currentState)
         {
             case EnemyState.Approaching:
@@ -163,6 +174,8 @@ public class Base_EnemyBehavior : MonoBehaviour
     // Handle state-specific behavior (UPDATE)
     protected virtual void HandleApproaching()
     {
+        HandleLookDirection();
+
         transform.position = Vector3.MoveTowards(transform.position, worldTargetPosition, approachMoveSpeed * Time.deltaTime);
         if (transform.position == worldTargetPosition && currentState == EnemyState.Approaching)
         {
@@ -172,7 +185,7 @@ public class Base_EnemyBehavior : MonoBehaviour
 
     protected virtual void HandleCombat()
     {
-        // Handle combat behavior
+        HandleLookDirection();
     }
     protected virtual void HandleAttacking()
     {

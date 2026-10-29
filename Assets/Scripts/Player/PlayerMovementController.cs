@@ -19,8 +19,18 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private float jumpGravity = 25f;
     [SerializeField] private float jumpCutGravity = 45f;
     [SerializeField] private float fallSpeed = 8f;
-
     private bool jumpHeld = false;
+
+    [Header("Dash Settings")]
+    [SerializeField] private float dashSpeed = 15f;
+    [SerializeField] private float dashDuration = 0.15f;
+    [SerializeField] private float dashCooldown = 0.7f;
+
+    private bool isDashing = false;
+    private float dashTimeRemaining = 0f;
+    private float dashCooldownRemaining = 0f;
+    private float dashDirection = 1f;
+    private bool hasUsedAirDash = false;
 
     [Header("Ground Check Settings")]
     [SerializeField] private LayerMask groundLayer;
@@ -50,12 +60,21 @@ public class PlayerMovementController : MonoBehaviour
     {
         originalMovementSpeed = movementSpeed;
     }
-
     private void FixedUpdate()
     {
-        if (isDead) return;
+        if (isDead)
+            return;
+
+        UpdateDashCooldown();
 
         CheckGround();
+
+        if (isDashing)
+        {
+            HandleDashMovement();
+            return;
+        }
+
         HandleVerticalMovement();
         HandleMovement();
     }
@@ -169,8 +188,66 @@ public class PlayerMovementController : MonoBehaviour
 
     public void HandleDash()
     {
+        if (isDead || isDashing || dashCooldownRemaining > 0f)
+            return;
 
+        // Allow unlimited dashes while grounded.
+        if (!IsGrounded && hasUsedAirDash)
+            return;
+
+        // Consume the air dash only when airborne.
+        if (!IsGrounded)
+            hasUsedAirDash = true;
+
+        dashDirection = isFacingRight ? 1f : -1f;
+
+        isDashing = true;
+        dashTimeRemaining = dashDuration;
+        dashCooldownRemaining = dashCooldown;
+
+        _rigidbody2D.linearVelocity = new Vector2(
+            dashDirection * dashSpeed,
+            0f
+        );
+
+        jumpHeld = false;
     }
+
+    private void HandleDashMovement()
+    {
+        if (!isDashing)
+            return;
+
+        dashTimeRemaining -= Time.fixedDeltaTime;
+
+        if (dashTimeRemaining <= 0f)
+        {
+            isDashing = false;
+            return;
+        }
+
+        _rigidbody2D.linearVelocity = new Vector2(
+            dashDirection * dashSpeed,
+            0f
+        );
+    }
+
+    private void UpdateDashCooldown()
+    {
+        if (dashCooldownRemaining > 0f)
+        {
+            dashCooldownRemaining -= Time.fixedDeltaTime;
+        }
+    }
+
+    public void ResetDash()
+    {
+        hasUsedAirDash = false;
+    }
+
+    // =========================================================
+    // STOP MOTION
+    // =========================================================
 
     public void StopMotion()
     {
@@ -184,6 +261,12 @@ public class PlayerMovementController : MonoBehaviour
     private void CheckGround()
     {
         IsGrounded = Physics2D.BoxCast(transform.position, boxSize, 0f, -transform.up, castDistance, groundLayer);
+        
+        if (IsGrounded)
+        {
+            ResetDash();
+        }
+        
         _playerAnimatorController.SetAnimatorBool("IsJumping", !IsGrounded);
     }
 

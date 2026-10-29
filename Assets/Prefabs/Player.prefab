@@ -472,6 +472,9 @@ MonoBehaviour:
   jumpGravity: 40
   jumpCutGravity: 100
   fallSpeed: 13
+  dashSpeed: 20
+  dashDuration: 0.15
+  dashCooldown: 0.5
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -506,14 +509,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActionController
   attackCooldown: 0.4
   damage: 2
+  downAttackJumpForce: 22
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
-  downAttackJumpForce: 22
   hitBoxes:
   - {fileID: 2399799654416136155}
   - {fileID: 7873661686357156729}
   - {fileID: 3895155931746962572}
+  OnDownAttack:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 150876178324057758}
+        m_TargetAssemblyTypeName: PlayerMovementController, Assembly-CSharp
+        m_MethodName: ResetDash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &5801795203502383424
 MonoBehaviour:
   m_ObjectHideFlags: 0
