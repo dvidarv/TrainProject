@@ -17,4 +17,15 @@ public class LevelLoader : MonoBehaviour
         yield return new WaitForSeconds(transitionTime);
         SceneManager.LoadSceneAsync(levelName);
     }
+
+    public void ExitGameWithTransition()
+    {
+        StartCoroutine(ExitGameCoroutine());
+    }
+    public IEnumerator ExitGameCoroutine()
+    {
+        transitionAnimator.SetTrigger("EndScene");
+        yield return new WaitForSeconds(transitionTime);
+        Application.Quit();
+    }
 }
