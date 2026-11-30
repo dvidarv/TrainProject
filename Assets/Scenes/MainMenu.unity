@@ -196,6 +196,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -214,7 +215,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1512087145}
-  - {fileID: 1394629560}
   m_Father: {fileID: 806879069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -443,7 +443,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 654468468}
 --- !u!212 &654468468
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -500,6 +500,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &662073106
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,7 +816,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 1102208804}
 --- !u!212 &1102208804
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -872,6 +873,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1153996994
 GameObject:
   m_ObjectHideFlags: 0
@@ -1297,7 +1299,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 1315718818}
 --- !u!212 &1315718818
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1354,6 +1356,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1368673055
 GameObject:
   m_ObjectHideFlags: 0
@@ -1504,11 +1507,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81c073122b7075941adf85ab0ecededf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelLoader
---- !u!4 &1394629560 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8238933571412474690, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
-  m_PrefabInstance: {fileID: 2089730241}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1416857025 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8245807128638126115, guid: 60eeb4aae6068934abf8c924029c01ef, type: 3}
@@ -1957,7 +1955,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1978819732
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2014,13 +2012,14 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1001 &2089730241
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 140960599}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1478301639521739270, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_Color.a
@@ -2032,71 +2031,71 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_Pivot.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_Pivot.y
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 800
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 450
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 46
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3709340156528476977, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 720
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8238933571412474690, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.41666666
+      value: 0.27361113
       objectReference: {fileID: 0}
     - target: {fileID: 8238933571412474690, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.41666666
+      value: 0.27361113
       objectReference: {fileID: 0}
     - target: {fileID: 8238933571412474690, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.41666666
+      value: 0.27361113
       objectReference: {fileID: 0}
     - target: {fileID: 8238933571412474690, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.166666
+      value: 678.4139
       objectReference: {fileID: 0}
     - target: {fileID: 8238933571412474690, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -300
+      value: -0.000015258789
       objectReference: {fileID: 0}
     - target: {fileID: 8238933571412474690, guid: c2f954acd84414a4f9b6a1f4665b4774, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2419,3 +2418,4 @@ SceneRoots:
   - {fileID: 1084699764}
   - {fileID: 469895579}
   - {fileID: 806879069}
+  - {fileID: 2089730241}
