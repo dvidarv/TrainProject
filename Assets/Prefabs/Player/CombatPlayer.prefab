@@ -407,7 +407,7 @@ GameObject:
   - component: {fileID: 8062231170629257803}
   - component: {fileID: 4412809224070537966}
   m_Layer: 7
-  m_Name: Player
+  m_Name: CombatPlayer
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
