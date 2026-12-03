@@ -214,6 +214,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5da799e2ea8072b4fabeee74dbabf800, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StationPlayerActionController
+  interactDetectionRadius: 2
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 2048
 --- !u!114 &5801795203502383424
 MonoBehaviour:
   m_ObjectHideFlags: 0
